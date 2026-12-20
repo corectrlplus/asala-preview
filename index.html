@@ -1,1867 +1,1248 @@
 ﻿<!doctype html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أصالة — حكاية وطن تُروى بالفن</title>
-  <meta name="description" content="منصة أصالة للحرف اليدوية والتراث السوري — رحلة بصرية متصلة تجمع بين المتحف والذاكرة والمتجر الحرفي." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>أصالة — المتحف التفاعلي ثلاثي الأبعاد</title>
+  <meta name="description" content="رحلة مكانية ثلاثية الأبعاد عبر الحرف اليدوية والتراث السوري — أصالة." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
       --font-display: 'Amiri', Georgia, serif;
       --font-ui: 'Cairo', system-ui, sans-serif;
-
-      /* Asala Signature Palette */
-      --em-950: #04120d;
-      --em-900: #071e16;
-      --em-800: #0d3327;
-      --em-700: #134b39;
+      --em-void: #030e0a;
+      --em-deep: #061b14;
+      --em-core: #0d3327;
+      --em-glow: #185843;
       --gold: #d4b56a;
-      --gold-hi: #f0dba6;
-      --gold-soft: rgba(212, 181, 106, 0.28);
-
-      --bg: #f6f2e8;
-      --bg-alt: #ece6d8;
-      --surface: #fffdf8;
-      --ink: #0f1b16;
-      --muted: #43504a;
-      --hairline: rgba(13, 51, 39, 0.16);
-
+      --gold-hi: #f4e1ae;
+      --ivory: #f6f1e6;
+      --ivory-muted: rgba(246, 241, 230, 0.7);
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
-      --nav-h: 72px;
-    }
-
-    html[data-theme='dark'] {
-      --bg: #0b1612;
-      --bg-alt: #0f2019;
-      --surface: #13251e;
-      --ink: #f5efe2;
-      --muted: rgba(245, 239, 226, 0.74);
-      --hairline: rgba(212, 181, 106, 0.2);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    section[id] { scroll-margin-top: var(--nav-h); }
-
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--em-void);
+      color: var(--ivory);
       font-family: var(--font-ui);
-      background: var(--bg);
-      color: var(--ink);
-      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      user-select: none;
+      touch-action: none;
     }
 
-    /* Sleek dark-emerald & gold scrollbar (no harsh grey bar) */
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: var(--em-950); }
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, var(--gold), #8f7436);
-      border-radius: 99px;
-      border: 2px solid var(--em-950);
+    /* ===== Background Volumetric Sanctuary ===== */
+    .dome-backdrop {
+      position: fixed;
+      inset: -12%;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 75% 58% at 50% 42%, rgba(24, 88, 67, 0.36) 0%, rgba(6, 27, 20, 0.78) 54%, var(--em-void) 86%),
+        url('./images/figma/Image%20Background.png') center / cover no-repeat;
+      filter: brightness(0.42) saturate(0.85) contrast(1.08);
+      will-change: transform;
+      pointer-events: none;
     }
-    html { scrollbar-width: thin; scrollbar-color: #c3a256 #04120d; }
 
-    /* ===== Preloader (Brief, Graceful, Zero Delay) ===== */
+    /* Ambient atmospheric golden light shaft + subtle grain */
+    .god-rays {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        conic-gradient(from 165deg at 50% -18%, transparent 0deg, rgba(244, 225, 174, 0.08) 12deg, transparent 22deg, rgba(212, 181, 106, 0.06) 36deg, transparent 52deg);
+      mix-blend-mode: screen;
+      animation: raysDrift 18s ease-in-out infinite alternate;
+    }
+    @keyframes raysDrift {
+      from { transform: rotate(-4deg) scale(1.04); opacity: 0.7; }
+      to { transform: rotate(4deg) scale(1.1); opacity: 1; }
+    }
+
+    .floor-glow {
+      position: fixed;
+      inset-inline: 0;
+      bottom: -8%;
+      height: 50vh;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 50% at 50% 80%, rgba(212, 181, 106, 0.14) 0%, rgba(13, 51, 39, 0.18) 42%, transparent 74%),
+        linear-gradient(180deg, transparent 0%, rgba(3, 14, 10, 0.88) 72%, var(--em-void) 100%);
+    }
+
+    /* Multi-depth particle embers canvas */
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Subtle silk grain */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ===== Preloader (Fast Architectural Iris) ===== */
     .preloader {
       position: fixed;
       inset: 0;
-      z-index: 400;
-      background: var(--em-950);
+      z-index: 300;
+      background: var(--em-void);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1rem;
-      clip-path: inset(0% 0% 0% 0%);
-      transition: clip-path 0.85s var(--ease-curtain);
+      gap: 1.15rem;
+      clip-path: circle(150% at 50% 50%);
+      transition: clip-path 1.05s var(--ease-curtain), opacity 0.35s ease 0.7s;
     }
-    .preloader.done { clip-path: inset(0% 0% 100% 0%); pointer-events: none; }
-    .pre-ring {
+    .preloader.done {
+      clip-path: circle(0% at 50% 50%);
+      pointer-events: none;
+    }
+    .pre-emblem {
       position: relative;
-      width: 84px;
-      height: 84px;
+      width: 98px;
+      height: 98px;
       display: grid;
       place-items: center;
     }
-    .pre-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
-    .pre-ring circle {
+    .pre-emblem svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .pre-emblem circle {
       fill: none;
       stroke: var(--gold);
-      stroke-width: 1.4;
-      stroke-dasharray: 260;
-      stroke-dashoffset: 260;
-      animation: ringDraw 0.9s var(--ease) forwards;
+      stroke-width: 1.3;
+      stroke-dasharray: 290;
+      stroke-dashoffset: 290;
+      animation: drawPre 1s var(--ease) forwards;
     }
-    @keyframes ringDraw { to { stroke-dashoffset: 0; } }
-    .pre-ring img { width: 42px; height: 42px; object-fit: contain; }
-    .pre-text {
+    @keyframes drawPre { to { stroke-dashoffset: 0; } }
+    .pre-emblem img { width: 48px; height: 48px; object-fit: contain; }
+    .pre-sub {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       color: var(--gold-hi);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
-    /* ===== Always-Readable Fixed Navbar (Zero Contrast Bugs!) ===== */
-    .nav {
+    /* ===== Ultra-Clean Top HUD ===== */
+    .hud-top {
       position: fixed;
       inset-inline: 0;
       top: 0;
-      height: var(--nav-h);
-      z-index: 200;
-      background: rgba(7, 30, 22, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(212, 181, 106, 0.22);
-      padding-inline: clamp(1rem, 4vw, 3rem);
-      color: #ffffff;
-    }
-    /* Progress hairline flush along the BOTTOM edge of navbar (zero top tan gap!) */
-    .nav-progress {
-      position: absolute;
-      inset-inline-start: 0;
-      bottom: -1px;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-hi), var(--gold));
-      transform-origin: right center;
-      transform: scaleX(0);
-      will-change: transform;
-    }
-    .nav-wrap {
-      max-width: 92rem;
-      height: 100%;
-      margin-inline: auto;
+      z-index: 80;
+      padding: 1.2rem clamp(1.2rem, 3.8vw, 3rem);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1rem;
+      pointer-events: none;
     }
-    .nav-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.28rem;
-    }
-    .nav-brand img { width: 36px; height: 36px; object-fit: contain; }
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: clamp(1rem, 2.2vw, 2rem);
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .nav-menu a {
-      color: rgba(255, 255, 255, 0.9);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding-block: 0.25rem;
-      position: relative;
-      transition: color 0.2s ease;
-    }
-    .nav-menu a::after {
-      content: '';
-      position: absolute;
-      inset-inline: 0;
-      bottom: 0;
-      height: 1.5px;
-      background: var(--gold-hi);
-      transform: scaleX(0);
-      transition: transform 0.3s var(--ease);
-    }
-    .nav-menu a:hover, .nav-menu a.active { color: var(--gold-hi); }
-    .nav-menu a:hover::after, .nav-menu a.active::after { transform: scaleX(1); }
-    @media (max-width: 860px) { .nav-menu { display: none; } }
+    .hud-top > * { pointer-events: auto; }
 
-    .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
-    .nav-btn {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      height: 36px;
-      padding-inline: 0.95rem;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 181, 106, 0.42);
-      background: rgba(255, 255, 255, 0.06);
+      gap: 0.7rem;
+      text-decoration: none;
       color: #fff;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
+    }
+    .brand-copy { line-height: 1.1; }
+    .brand-name { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; display: block; }
+    .brand-tag { font-size: 0.68rem; color: var(--gold-hi); letter-spacing: 0.14em; display: block; opacity: 0.86; }
+
+    /* Spatial Morph Mode Switcher */
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.32rem;
+      border-radius: 999px;
+      background: rgba(6, 27, 20, 0.72);
+      border: 1px solid rgba(212, 181, 106, 0.32);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: rgba(246, 241, 230, 0.76);
       font-family: inherit;
       font-size: 0.82rem;
       font-weight: 700;
+      padding: 0.42rem 1.05rem;
+      border-radius: 999px;
       cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
-    .nav-btn:hover { background: rgba(212, 181, 106, 0.22); border-color: var(--gold-hi); }
-    .bag-badge {
+    .mode-btn:hover { color: #fff; }
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: #141007;
+      box-shadow: 0 6px 18px rgba(212, 181, 106, 0.28);
+    }
+
+    .hud-right { display: flex; align-items: center; gap: 0.55rem; }
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 38px;
+      padding-inline: 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 181, 106, 0.34);
+      background: rgba(6, 27, 20, 0.68);
+      backdrop-filter: blur(14px);
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .icon-pill:hover { border-color: var(--gold-hi); background: rgba(212, 181, 106, 0.16); }
+    .bag-dot {
       display: inline-grid;
       place-items: center;
       min-width: 19px;
       height: 19px;
       padding-inline: 5px;
-      border-radius: 999px;
+      border-radius: 99px;
       background: var(--gold);
-      color: #141008;
+      color: #141007;
       font-size: 0.72rem;
       font-weight: 900;
     }
+    @media (max-width: 720px) {
+      .hud-top { flex-wrap: wrap; padding-inline: 0.9rem; }
+      .mode-switch { order: 3; width: 100%; justify-content: center; }
+      .brand-tag { display: none; }
+    }
 
-    /* Discrete Chapter Rail (tucked cleanly inside a sleek pill on the far left edge) */
-    .chapter-rail {
+    /* ===== True 3D Interactive Stage ===== */
+    .viewport-3d {
       position: fixed;
-      inset-inline-end: 0.85rem;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 150;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.55rem 0.35rem;
-      border-radius: 999px;
-      background: rgba(7, 30, 22, 0.65);
-      border: 1px solid rgba(212, 181, 106, 0.28);
-      backdrop-filter: blur(8px);
-    }
-    @media (max-width: 780px) { .chapter-rail { display: none; } }
-    .c-dot {
-      width: 7px;
-      height: 7px;
-      padding: 0;
-      border: none;
-      border-radius: 99px;
-      background: rgba(240, 219, 166, 0.45);
-      cursor: pointer;
-      transition: height 0.3s var(--ease), background-color 0.2s ease;
-    }
-    .c-dot.active { height: 22px; background: var(--gold-hi); }
-
-    /* Shared crisp typography */
-    .kicker {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #9e7e36;
-      margin-bottom: 0.6rem;
-    }
-    html[data-theme='dark'] .kicker,
-    .on-dark .kicker { color: var(--gold-hi); }
-
-    .h2-editorial {
-      margin: 0 0 0.85rem;
-      font-family: var(--font-display);
-      font-size: clamp(2.3rem, 4.8vw, 3.8rem);
-      font-weight: 700;
-      line-height: 1.32; /* Generous line-height prevents Arabic descender collisions */
-      color: var(--em-800);
-    }
-    html[data-theme='dark'] .h2-editorial,
-    .on-dark .h2-editorial { color: #f5efe2; }
-
-    /* ============================================================
-       ACT I: The Opening Dome Sanctuary (Crisp Oculus Framing)
-       ============================================================ */
-    .hero-track {
-      position: relative;
-      height: 165vh;
-      background: var(--em-950);
-    }
-    .hero-pin {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow: hidden;
+      inset: 0;
+      z-index: 10;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-top: var(--nav-h);
+      perspective: 1500px;
+      overflow: hidden;
+      cursor: grab;
     }
-    .hero-dome {
-      position: absolute;
-      inset: -8%;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(4, 18, 13, 0.72) 0%, rgba(7, 30, 22, 0.56) 36%, rgba(4, 18, 13, 0.86) 80%),
-        url('./images/figma/Image%20Background.png') center / cover no-repeat;
+    .viewport-3d.dragging { cursor: grabbing; }
+
+    .world {
+      position: relative;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
       will-change: transform;
-      transform: scale(1.05);
     }
-    .hero-motes {
+
+    /* Luminous Floating Museum Artifact Plane */
+    .artifact {
       position: absolute;
-      inset: 0;
+      width: clamp(230px, 24vw, 340px);
+      height: clamp(290px, 31vw, 430px);
+      left: 0;
+      top: 0;
+      transform-style: preserve-3d;
+      will-change: transform, opacity, filter;
+      cursor: pointer;
+      outline: none;
+    }
+    .artifact-frame {
+      position: relative;
       width: 100%;
       height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #061811;
+      border: 1px solid rgba(212, 181, 106, 0.34);
+      box-shadow: 0 34px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .artifact.front .artifact-frame {
+      border-color: rgba(244, 225, 174, 0.85);
+      box-shadow: 0 42px 96px rgba(0, 0, 0, 0.78), 0 0 60px rgba(212, 181, 106, 0.22);
+    }
+    .artifact-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      transition: transform 0.8s var(--ease);
+    }
+    .artifact:hover .artifact-frame img { transform: scale(1.06); }
+
+    /* Mirror glass sheen across image */
+    .artifact-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, transparent 38%, transparent 65%, rgba(212, 181, 106, 0.1) 100%);
+      pointer-events: none;
+    }
+    .artifact-frame::after {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(244, 225, 174, 0.2);
       pointer-events: none;
       z-index: 3;
     }
-    .hero-content {
-      position: relative;
-      z-index: 5;
-      text-align: center;
-      color: #fff;
-      padding-inline: 1.5rem;
-      max-width: 44rem;
-      will-change: transform, opacity;
-    }
-    .hero-eyebrow {
-      display: inline-block;
-      margin-bottom: 1.1rem;
-      padding: 0.34rem 1.1rem;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 181, 106, 0.52);
-      background: rgba(4, 18, 13, 0.58);
-      backdrop-filter: blur(8px);
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--gold-hi);
-      letter-spacing: 0.08em;
-    }
-    .hero-title {
-      margin: 0;
-      font-family: var(--font-ui);
-      font-weight: 800;
-      line-height: 1.24;
-    }
-    .hero-title .l1 {
-      display: block;
-      font-size: clamp(2.4rem, 5.4vw, 4.1rem);
-      color: #ffffff;
-      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
-    }
-    .hero-title .l2 {
-      display: block;
-      font-size: clamp(2.15rem, 4.8vw, 3.65rem);
-      color: var(--gold-hi);
-      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
-    }
-    .hero-sub {
-      margin: 1.15rem auto 0;
-      max-width: 23rem;
-      font-size: 0.94rem;
-      line-height: 1.75;
-      color: rgba(245, 239, 226, 0.92);
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
-    }
-    .hero-scroll {
+
+    /* Reflection underneath each floating piece */
+    .artifact-reflect {
       position: absolute;
-      bottom: 1.65rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 6;
+      top: calc(100% + 14px);
+      inset-inline: 0;
+      height: 46%;
+      border-radius: 14px;
+      overflow: hidden;
+      transform: scaleY(-1);
+      opacity: 0.22;
+      mask-image: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.72) 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.72) 100%);
+      pointer-events: none;
+    }
+    .artifact-reflect img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Tiny minimal index badge on corner of frame */
+    .art-index {
+      position: absolute;
+      top: 16px;
+      inset-inline-start: 16px;
+      z-index: 4;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(3, 14, 10, 0.72);
+      border: 1px solid rgba(212, 181, 106, 0.45);
+      color: var(--gold-hi);
+      backdrop-filter: blur(8px);
+    }
+
+    /* ===== Bottom Floating Editorial Spotlight Panel ===== */
+    .hud-bottom {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 80;
+      padding: 1.5rem clamp(1.2rem, 4vw, 3.2rem) 1.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 0%, rgba(3, 14, 10, 0.88) 72%);
+    }
+    .hud-bottom > * { pointer-events: auto; }
+
+    .active-meta { max-width: 34rem; }
+    .meta-place {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.45rem 1.15rem;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 181, 106, 0.45);
-      background: rgba(4, 18, 13, 0.72);
-      backdrop-filter: blur(10px);
-      color: #fff;
       font-size: 0.8rem;
       font-weight: 700;
-      text-decoration: none;
+      color: var(--gold-hi);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
     }
-    .hero-iris {
-      position: absolute;
-      inset: 0;
-      background: var(--bg);
-      z-index: 8;
-      clip-path: circle(0% at 50% 52%);
-      pointer-events: none;
-      will-change: clip-path;
+    .meta-place::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
     }
-
-    /* ============================================================
-       ACT II: Scroll-Illuminated Manifesto (High Contrast!)
-       ============================================================ */
-    .manifesto-sec {
-      position: relative;
-      z-index: 12;
-      background: var(--bg);
-      padding: clamp(5rem, 11vh, 8.5rem) clamp(1.5rem, 5vw, 4rem);
-      text-align: center;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .manifesto-text {
-      max-width: 58rem;
-      margin: 0 auto;
+    .meta-title {
+      margin: 0 0 0.28rem;
       font-family: var(--font-display);
-      font-size: clamp(1.8rem, 4vw, 3.15rem);
+      font-size: clamp(1.85rem, 3.8vw, 3.05rem);
       font-weight: 700;
-      line-height: 1.65;
-      color: var(--em-800);
-    }
-    html[data-theme='dark'] .manifesto-text { color: var(--gold-hi); }
-    .manifesto-text .w {
-      display: inline-block;
-      margin-inline: 0.14em;
-      opacity: 0.24;
-      transition: opacity 0.2s linear;
-    }
-
-    /* ============================================================
-       ACT III: Balanced 4-Pillar Editorial Index (Zero Void!)
-       ============================================================ */
-    .pillars-sec {
-      background: var(--bg);
-      padding: clamp(5rem, 8vw, 7rem) clamp(1.2rem, 5vw, 4rem);
-    }
-    .container { max-width: 82rem; margin-inline: auto; }
-    .section-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1.5rem;
-      margin-bottom: 2.5rem; /* Plenty of clearance above hairline */
-    }
-    .section-lead {
-      margin: 0;
-      max-width: 28rem;
-      font-size: 0.96rem;
-      line-height: 1.75;
-      color: var(--muted);
-    }
-    .pillar-list { border-top: 1px solid var(--hairline); }
-    .pillar-row {
-      display: grid;
-      grid-template-columns: 56px minmax(180px, 280px) 1fr 36px;
-      align-items: center;
-      gap: clamp(1rem, 2.5vw, 2rem);
-      padding: clamp(1.5rem, 3vw, 2.15rem) 0.5rem;
-      border-bottom: 1px solid var(--hairline);
-      text-decoration: none;
-      color: var(--ink);
-      transition: background-color 0.25s ease, padding-inline 0.35s var(--ease);
-    }
-    .pillar-row:hover {
-      background: rgba(212, 181, 106, 0.08);
-      padding-inline: 1.25rem;
-    }
-    .pillar-idx { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: #9e7e36; }
-    html[data-theme='dark'] .pillar-idx { color: var(--gold-hi); }
-    .pillar-name {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--em-800);
-    }
-    html[data-theme='dark'] .pillar-name { color: #f5efe2; }
-    .pillar-desc {
-      font-size: 0.96rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    .pillar-arrow { font-size: 1.25rem; color: #9e7e36; transition: transform 0.3s var(--ease); }
-    .pillar-row:hover .pillar-arrow { transform: translateX(-8px); }
-    @media (max-width: 720px) {
-      .pillar-row { grid-template-columns: 40px 1fr 28px; }
-      .pillar-desc { display: none; }
-    }
-
-    /* Clean Floating PNG Preview on Hover */
-    .pillar-preview {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 190px;
-      height: 190px;
-      margin: -95px 0 0 -95px;
-      z-index: 120;
-      pointer-events: none;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(240, 219, 166, 0.3) 0%, transparent 70%);
-      opacity: 0;
-      transform: scale(0.8);
+      line-height: 1.15;
+      color: #fff;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
       transition: opacity 0.25s ease, transform 0.35s var(--ease);
     }
-    .pillar-preview.show { opacity: 1; transform: scale(1); }
-    .pillar-preview img {
-      max-width: 165px;
-      max-height: 165px;
-      object-fit: contain;
-      filter: drop-shadow(0 18px 28px rgba(13, 51, 39, 0.25));
+    .meta-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ivory-muted);
+      line-height: 1.5;
     }
 
-    /* ============================================================
-       ACT IV: Discover Syria — Clean Non-Clipped Horizontal Cinema
-       ============================================================ */
-    .syria-track {
-      position: relative;
-      height: 250vh;
-      background: var(--em-950);
-    }
-    .syria-pin {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      padding-top: calc(var(--nav-h) + 1.5rem); /* NEVER clips under navbar! */
-      padding-bottom: 2rem;
-      overflow: hidden;
+    .hud-controls {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: radial-gradient(ellipse at 50% 45%, var(--em-800) 0%, var(--em-950) 80%);
-      color: #fff;
-    }
-    .syria-top {
-      max-width: 86rem;
-      width: 100%;
-      margin: 0 auto 1.5rem;
-      padding-inline: clamp(1.25rem, 4.5vw, 3.5rem);
-      display: flex;
+      align-items: center;
+      gap: 0.7rem;
       flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
     }
-    .syria-coords {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--gold-hi);
-      direction: ltr;
-      unicode-bidi: isolate;
-      margin-bottom: 0.25rem;
-    }
-    .syria-top h2 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
-      line-height: 1.2;
-      color: #fff;
-    }
-    .syria-meter {
-      display: flex;
+    .cta-enter {
+      display: inline-flex;
       align-items: center;
-      gap: 0.85rem;
-      font-size: 0.95rem;
+      gap: 0.55rem;
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1.7rem;
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: #141007;
+      font-family: inherit;
+      font-size: 0.92rem;
       font-weight: 800;
-      color: #f5efe2;
-    }
-    .syria-meter .total { color: var(--gold-hi); opacity: 0.85; }
-    .syria-bar { width: 130px; height: 2px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
-    .syria-bar-fill { height: 100%; background: var(--gold-hi); transform-origin: right; transform: scaleX(0); }
-
-    .syria-rail {
-      display: flex;
-      align-items: center;
-      gap: clamp(1.5rem, 3vw, 2.5rem);
-      padding-inline: 16vw;
-      width: max-content;
-      will-change: transform;
-    }
-    .s-panel {
-      position: relative;
-      width: clamp(290px, 50vw, 660px);
-      height: clamp(260px, 50vh, 430px);
-      border-radius: 12px;
-      overflow: hidden;
-      flex-shrink: 0;
-      margin: 0;
-      border: 1px solid rgba(212, 181, 106, 0.34);
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.48);
-    }
-    .s-panel img {
-      position: absolute;
-      inset: -4% -10%;
-      width: 120%;
-      height: 108%;
-      object-fit: cover;
-      will-change: transform;
-    }
-    .s-cap {
-      position: absolute;
-      inset-inline: 0;
-      bottom: 0;
-      z-index: 3;
-      padding: 4.5rem 1.8rem 1.4rem;
-      background: linear-gradient(180deg, transparent 0%, rgba(4, 18, 13, 0.72) 48%, rgba(4, 18, 13, 0.96) 100%);
-    }
-    .s-cap small {
-      display: block;
-      color: var(--gold-hi);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.25rem;
-    }
-    .s-cap h3 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 2.6vw, 2.15rem);
-      line-height: 1.2;
-      color: #fff;
-    }
-
-    /* ============================================================
-       ACT V: Museum Exhibition Split + Real Optical 2.2x Loupe
-       ============================================================ */
-    .museum-sec {
-      position: relative;
-      z-index: 14;
-      background: var(--bg-alt);
-    }
-    .museum-split {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      min-height: 100vh;
-    }
-    @media (max-width: 900px) { .museum-split { grid-template-columns: 1fr; } }
-    .museum-left {
-      padding: clamp(4.5rem, 8vw, 6.5rem) clamp(1.5rem, 4.5vw, 4rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .m-step {
-      padding-block: clamp(2.2rem, 6vh, 4rem);
-      border-bottom: 1px solid var(--hairline);
-      opacity: 0.42;
-      transition: opacity 0.45s ease;
       cursor: pointer;
+      box-shadow: 0 12px 30px rgba(212, 181, 106, 0.32);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
     }
-    .m-step:last-child { border-bottom: none; }
-    .m-step.active { opacity: 1; }
-    .m-num { font-family: var(--font-display); font-size: 1rem; color: #9e7e36; display: block; margin-bottom: 0.35rem; }
-    html[data-theme='dark'] .m-num { color: var(--gold-hi); }
-    .m-step h3 {
-      margin: 0 0 0.55rem;
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3vw, 2.45rem);
-      line-height: 1.25;
-      color: var(--em-800);
-    }
-    html[data-theme='dark'] .m-step h3 { color: var(--gold-hi); }
-    .m-step p { margin: 0 0 1rem; color: var(--muted); line-height: 1.8; font-size: 0.96rem; }
-    .m-specs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-      font-size: 0.84rem;
-    }
-    .m-specs strong { display: block; font-size: 0.74rem; color: #9e7e36; }
-    html[data-theme='dark'] .m-specs strong { color: var(--gold-hi); }
+    .cta-enter:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(212, 181, 106, 0.45); }
 
-    .museum-right {
-      position: sticky;
-      top: var(--nav-h);
-      height: calc(100vh - var(--nav-h));
-      overflow: hidden;
-      background: var(--em-950);
+    .arrow-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 181, 106, 0.42);
+      background: rgba(6, 27, 20, 0.7);
+      color: var(--ivory);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(10px);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
-    @media (max-width: 900px) { .museum-right { position: relative; top: 0; height: 60vh; } }
-    .museum-right img {
-      position: absolute;
+    .arrow-btn:hover { background: rgba(212, 181, 106, 0.2); border-color: var(--gold-hi); }
+
+    .drag-cue {
+      position: fixed;
+      bottom: 1.7rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 75;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: rgba(246, 241, 230, 0.52);
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+    @media (max-width: 1080px) { .drag-cue { display: none; } }
+
+    /* Center Hero Title whispered behind the rotating 3D ring */
+    .chamber-whisper {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0.14;
+    }
+    .chamber-whisper span {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 18vw, 15rem);
+      font-weight: 700;
+      line-height: 0.9;
+      color: var(--gold-hi);
+      letter-spacing: 0.02em;
+    }
+
+    /* ===== Cinematic Full-Screen Monograph (Camera Fly-In Detail) ===== */
+    .monograph {
+      position: fixed;
       inset: 0;
+      z-index: 150;
+      background: rgba(3, 14, 10, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      clip-path: inset(6% 4% 6% 4% round 24px);
+      transition: opacity 0.5s var(--ease), clip-path 0.7s var(--ease-curtain), visibility 0.5s ease;
+    }
+    .monograph.open {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      clip-path: inset(0% 0% 0% 0% round 0px);
+    }
+    @media (max-width: 900px) {
+      .monograph { grid-template-columns: 1fr; overflow-y: auto; }
+    }
+
+    .mono-visual {
+      position: relative;
+      overflow: hidden;
+      background: #020906;
+      min-height: 46vh;
+    }
+    .mono-visual img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      clip-path: inset(100% 0 0 0);
-      transform: scale(1.06);
-      transition: clip-path 0.85s var(--ease-curtain), transform 1.2s var(--ease);
+      display: block;
+      transition: transform 1.2s var(--ease);
     }
-    .museum-right img.active { clip-path: inset(0% 0 0 0); transform: scale(1); z-index: 2; }
-    .museum-veil {
+    .mono-visual::after {
+      content: '';
       position: absolute;
-      inset: 0;
-      z-index: 4;
-      background: linear-gradient(180deg, transparent 55%, rgba(4, 18, 13, 0.85) 100%);
+      inset: 18px;
+      border: 1px solid rgba(244, 225, 174, 0.25);
       pointer-events: none;
     }
-    .museum-cap {
-      position: absolute;
-      inset-inline: 1.8rem;
-      bottom: 1.8rem;
-      z-index: 6;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      color: #fff;
-    }
-    .museum-cap h4 { margin: 0; font-family: var(--font-display); font-size: 1.55rem; }
-    .loupe-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.32rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 181, 106, 0.52);
-      background: rgba(4, 18, 13, 0.7);
-      color: var(--gold-hi);
-    }
+    /* Real 2.4x Optical Magnifying Loupe */
     .loupe {
       position: absolute;
-      z-index: 9;
-      width: 168px;
-      height: 168px;
-      margin: -84px 0 0 -84px;
+      z-index: 8;
+      width: 180px;
+      height: 180px;
+      margin: -90px 0 0 -90px;
       border-radius: 50%;
       border: 2px solid var(--gold-hi);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
       background-repeat: no-repeat;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.2s ease;
     }
     .loupe.show { opacity: 1; }
-
-    /* ============================================================
-       ACT VI: CLEAN Spiral Archive (ZERO Overlap With Wordmark or Nav!)
-       ============================================================ */
-    .spiral-track {
-      position: relative;
-      height: 200vh;
-      background: var(--bg);
+    .loupe-tip {
+      position: absolute;
+      bottom: 28px;
+      inset-inline-start: 28px;
+      z-index: 6;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(3, 14, 10, 0.72);
+      border: 1px solid rgba(212, 181, 106, 0.45);
+      font-size: 0.78rem;
+      color: var(--gold-hi);
+      font-weight: 700;
     }
-    .spiral-pin {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      padding-top: var(--nav-h);
-      overflow: hidden;
+
+    .mono-body {
+      padding: clamp(2rem, 5vw, 4.5rem);
       display: flex;
       flex-direction: column;
-      background: var(--bg);
-    }
-    .spiral-field {
-      position: relative;
-      flex: 1 1 auto;
-      width: 100%;
-      overflow: hidden;
-    }
-    .sp-tile {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 84px;
-      height: 84px;
-      margin: -42px 0 0 -42px;
-      padding: 0;
-      border: 2px solid #fff;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #dfd8c8;
-      box-shadow: 0 12px 26px rgba(13, 51, 39, 0.18);
-      cursor: pointer;
-      will-change: transform, opacity;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .sp-tile:hover {
-      border-color: var(--gold);
-      box-shadow: 0 20px 40px rgba(13, 51, 39, 0.38);
-      z-index: 80 !important;
-    }
-    .sp-tile img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-
-    /* Dedicated clean footer band inside spiral pin — ZERO tile collision! */
-    .spiral-footer-band {
-      position: relative;
-      z-index: 40;
-      flex: 0 0 auto;
-      background: linear-gradient(180deg, transparent 0%, var(--bg) 32%);
-      padding: 2.2rem 1.5rem 2rem;
-      text-align: center;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .spiral-footer-band .kicker { margin-bottom: 0.2rem; }
-    .spiral-footer-band h2 {
-      margin: 0;
-      font-family: var(--font-ui);
-      font-weight: 900;
-      font-size: clamp(2.6rem, 6.2vw, 4.8rem);
-      line-height: 1.1;
-      color: var(--em-800);
-    }
-    html[data-theme='dark'] .spiral-footer-band h2 { color: var(--gold-hi); }
-
-    /* ============================================================
-       ACT VII: Atelier Craft Grid — PERFECT 12-Col Balance (6+6, 4+4+4, 4+4+4!)
-       ============================================================ */
-    .atelier-sec {
-      position: relative;
-      z-index: 16;
-      background: linear-gradient(180deg, var(--em-950) 0%, var(--em-800) 100%);
-      color: #f5efe2;
-      padding: clamp(5rem, 8vw, 7rem) clamp(1.2rem, 4.5vw, 3.5rem);
-    }
-    .atelier-head {
-      max-width: 84rem;
-      margin: 0 auto 2.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-    .atelier-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
-    .a-tab {
-      border: 1px solid rgba(212, 181, 106, 0.34);
-      background: rgba(255, 255, 255, 0.04);
-      color: rgba(245, 239, 226, 0.88);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 0.42rem 1rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .a-tab:hover { border-color: var(--gold-hi); color: #fff; }
-    .a-tab.active { background: var(--gold); border-color: var(--gold); color: #141008; }
-
-    .atelier-grid {
-      max-width: 84rem;
-      margin-inline: auto;
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: clamp(1.1rem, 2vw, 1.75rem);
-    }
-    .a-card {
-      grid-column: span 4;
-      position: relative;
-      border: 1px solid rgba(212, 181, 106, 0.2);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.035);
-      overflow: hidden;
-      padding: 0;
-      text-align: start;
-      color: #fff;
-      font-family: inherit;
-      cursor: pointer;
-      opacity: 1; /* Always 100% legible, never washed out! */
-      transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
-    }
-    /* Row 1: 6+6 = 12 | Row 2: 4+4+4 = 12 | Row 3: 4+4+4 = 12 — ZERO orphans! */
-    .a-card.wide { grid-column: span 6; }
-    .a-card.hidden { display: none; }
-    @media (max-width: 960px) { .a-card, .a-card.wide { grid-column: span 6; } }
-    @media (max-width: 620px) { .a-card, .a-card.wide { grid-column: span 12; } }
-    .a-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.44);
-    }
-    .a-img {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #061812;
-    }
-    .a-card.wide .a-img { aspect-ratio: 16 / 9.2; }
-    .a-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.75s var(--ease);
-    }
-    .a-card:hover .a-img img { transform: scale(1.06); }
-    .a-body { padding: 1rem 1.15rem 1.2rem; }
-    .a-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.25rem;
-    }
-    .a-cat { font-size: 0.76rem; font-weight: 700; color: var(--gold-hi); }
-    .a-city { font-size: 0.76rem; color: rgba(245, 239, 226, 0.68); }
-    .a-title { margin: 0 0 0.4rem; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: #fff; line-height: 1.25; }
-    .a-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-    .a-price { font-size: 0.9rem; font-weight: 800; color: var(--gold-hi); }
-    .a-link { font-size: 0.78rem; font-weight: 700; color: rgba(245, 239, 226, 0.85); }
-
-    /* ============================================================
-       ACT VIII: Featured Real Brass Mortar + Legacy Stats + App + Footer
-       ============================================================ */
-    .spotlight-product {
-      background: var(--bg);
-      padding: clamp(5rem, 8vw, 7rem) clamp(1.2rem, 5vw, 4rem);
-      border-bottom: 1px solid var(--hairline);
-    }
-    .sp-product-card {
-      max-width: 78rem;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: center;
-    }
-    @media (max-width: 820px) { .sp-product-card { grid-template-columns: 1fr; text-align: center; } }
-    .sp-product-img {
-      display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 2rem;
-      border-radius: 1.5rem;
-      background: var(--bg-alt);
-      border: 1px solid var(--hairline);
+      gap: 1.15rem;
+      overflow-y: auto;
+      user-select: text;
     }
-    .sp-product-img img {
-      max-height: 330px;
-      width: auto;
-      max-width: 100%;
-      border-radius: 1rem;
-      object-fit: cover;
-      filter: drop-shadow(0 24px 36px rgba(13, 51, 39, 0.22));
-    }
-    .cta-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      border: none;
-      border-radius: 999px;
-      padding: 0.85rem 2rem;
-      background: var(--em-800);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-    .cta-primary:hover { background: var(--em-700); transform: translateY(-2px); }
-    html[data-theme='dark'] .cta-primary { background: var(--gold); color: #141008; }
-
-    .legacy-sec {
-      background: var(--bg-alt);
-      padding: clamp(4rem, 7vw, 6rem) clamp(1.2rem, 5vw, 4rem);
-    }
-    .legacy-grid {
-      max-width: 78rem;
-      margin-inline: auto;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2rem;
-      text-align: center;
-    }
-    @media (max-width: 680px) { .legacy-grid { grid-template-columns: 1fr; } }
-    .l-item { padding-inline: 1rem; border-inline-end: 1px solid var(--hairline); }
-    .l-item:last-child { border-inline-end: none; }
-    @media (max-width: 680px) { .l-item { border-inline-end: none; border-bottom: 1px solid var(--hairline); padding-bottom: 1.5rem; } }
-    .l-num { font-family: var(--font-display); font-size: clamp(2.8rem, 5.5vw, 4.4rem); font-weight: 700; color: var(--em-800); line-height: 1.1; }
-    html[data-theme='dark'] .l-num { color: var(--gold-hi); }
-    .l-label { font-size: 0.95rem; color: var(--muted); margin-top: 0.35rem; }
-
-    .app-sec {
-      background: var(--bg);
-      padding: clamp(4.5rem, 8vw, 7rem) clamp(1.2rem, 5vw, 4rem);
-    }
-    .app-inner {
-      max-width: 76rem;
-      margin-inline: auto;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-    @media (max-width: 820px) { .app-inner { grid-template-columns: 1fr; text-align: center; } }
-    .app-mock { display: flex; justify-content: center; will-change: transform; }
-    .app-mock img { max-height: 320px; width: auto; filter: drop-shadow(0 24px 40px rgba(13, 51, 39, 0.2)); }
-
-    footer {
-      background: var(--em-950);
-      color: rgba(245, 239, 226, 0.78);
-      border-top: 1px solid rgba(212, 181, 106, 0.24);
-      padding: 3rem clamp(1.2rem, 5vw, 4rem) 2rem;
-    }
-    .foot-wrap {
-      max-width: 84rem;
-      margin: 0 auto;
+    .mono-top {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1rem;
     }
-    .foot-brand { display: flex; align-items: center; gap: 0.65rem; color: #fff; font-weight: 800; font-size: 1.25rem; }
-    .foot-brand img { width: 34px; height: 34px; object-fit: contain; }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 1.4rem; }
-    .foot-links a { color: rgba(245, 239, 226, 0.8); text-decoration: none; font-size: 0.88rem; }
-    .foot-links a:hover { color: var(--gold-hi); }
+    .mono-num { font-family: var(--font-display); font-size: 1.15rem; color: var(--gold); }
+    .mono-close {
+      border: 1px solid rgba(212, 181, 106, 0.45);
+      background: transparent;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.42rem 1.05rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mono-close:hover { background: rgba(212, 181, 106, 0.18); }
+    .mono-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+      line-height: 1.15;
+      color: #fff;
+    }
+    .mono-desc {
+      margin: 0;
+      font-size: 1.04rem;
+      line-height: 1.9;
+      color: rgba(246, 241, 230, 0.86);
+    }
+    .mono-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding-block: 1rem;
+      border-block: 1px solid rgba(212, 181, 106, 0.22);
+      font-size: 0.88rem;
+    }
+    .mono-specs strong { display: block; color: var(--gold-hi); font-size: 0.74rem; letter-spacing: 0.08em; margin-bottom: 0.15rem; }
+    .mono-price { font-family: var(--font-display); font-size: 2rem; color: var(--gold-hi); font-weight: 700; }
+    .mono-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
 
-    /* ===== Slide-Over Detail / Bag Sheet ===== */
-    .scrim {
+    /* ===== Slide-Over Bag Drawer ===== */
+    .bag-scrim {
       position: fixed;
       inset: 0;
-      z-index: 260;
-      background: rgba(4, 18, 13, 0.68);
-      backdrop-filter: blur(8px);
+      z-index: 210;
+      background: rgba(3, 14, 10, 0.65);
+      backdrop-filter: blur(10px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s ease;
     }
-    .scrim.open { opacity: 1; pointer-events: auto; }
-    .sheet {
+    .bag-scrim.open { opacity: 1; pointer-events: auto; }
+    .bag-drawer {
       position: fixed;
       inset-block: 0;
       inset-inline-start: 0;
-      z-index: 270;
-      width: min(440px, 95vw);
-      background: var(--surface);
-      color: var(--ink);
-      border-inline-end: 1px solid var(--gold-soft);
-      box-shadow: 0 0 70px rgba(0, 0, 0, 0.45);
-      transform: translateX(105%);
-      transition: transform 0.45s var(--ease);
+      z-index: 220;
+      width: min(420px, 94vw);
+      background: #071e16;
+      border-inline-end: 1px solid rgba(212, 181, 106, 0.32);
+      padding: 1.65rem;
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
+      gap: 1rem;
+      transform: translateX(105%);
+      transition: transform 0.5s var(--ease);
     }
-    .sheet.open { transform: translateX(0); }
-    .sheet-img { width: 100%; height: 270px; object-fit: cover; display: block; }
-    .sheet-body { padding: 1.5rem 1.7rem; display: flex; flex-direction: column; gap: 0.9rem; flex: 1; }
-    .sheet-top { display: flex; justify-content: space-between; align-items: center; }
-    .sheet-close {
-      border: 1px solid var(--hairline);
-      background: transparent;
-      color: var(--ink);
-      padding: 0.35rem 0.95rem;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .sheet-title { margin: 0; font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; color: var(--em-800); }
-    html[data-theme='dark'] .sheet-title { color: var(--gold-hi); }
-    .opt-group { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-    .opt-pill {
-      border: 1px solid var(--hairline);
-      background: transparent;
-      color: var(--ink);
-      padding: 0.38rem 0.9rem;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .opt-pill.active { background: var(--em-800); border-color: var(--em-800); color: #fff; }
-    html[data-theme='dark'] .opt-pill.active { background: var(--gold); border-color: var(--gold); color: #141008; }
-    .sheet-cta {
-      margin-top: auto;
-      border: none;
-      border-radius: 999px;
-      padding: 0.9rem;
-      background: var(--gold);
-      color: #141008;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .bag-drawer.open { transform: translateX(0); }
     .bag-row {
       display: flex;
       align-items: center;
       gap: 0.85rem;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid var(--hairline);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(212, 181, 106, 0.16);
     }
-    .bag-row img { width: 58px; height: 58px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+    .bag-row img { width: 58px; height: 58px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
 
     @media (prefers-reduced-motion: reduce) {
       .preloader { display: none; }
-      .manifesto-text .w { opacity: 1; }
+      .god-rays { animation: none; }
     }
   </style>
 </head>
 <body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="dome-backdrop" id="domeBg" aria-hidden="true"></div>
+  <div class="god-rays" aria-hidden="true"></div>
+  <div class="floor-glow" aria-hidden="true"></div>
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle monumental whisper wordmark behind the 3D gallery -->
+  <div class="chamber-whisper" aria-hidden="true"><span>أصالة</span></div>
+
+  <!-- Fast Iris Preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="pre-ring">
-      <svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="41" /></svg>
+    <div class="pre-emblem">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" /></svg>
       <img src="./images/figma/Logo.png" alt="" />
     </div>
-    <span class="pre-text">دِمَشق • حِرفةٌ عمرها آلاف السنين</span>
+    <span class="pre-sub">حكاية وطن تُروى بالفن</span>
   </div>
 
-  <header class="nav" id="nav">
-    <div class="nav-wrap">
-      <a href="#hero" class="nav-brand">
-        <img src="./images/figma/Logo.png" alt="أصالة" />
-        <span>أصالة</span>
-      </a>
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#manifesto" data-sec="manifesto">الروح</a></li>
-        <li><a href="#pillars" data-sec="pillars">الركائز</a></li>
-        <li><a href="#syria" data-sec="syria">اكتشف سوريا</a></li>
-        <li><a href="#museum" data-sec="museum">المتحف</a></li>
-        <li><a href="#spiral" data-sec="spiral">الأرشيف</a></li>
-        <li><a href="#atelier" data-sec="atelier">الحرف</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button type="button" class="nav-btn" id="bagBtn">
-          <span>الحقيبة</span>
-          <span class="bag-badge" id="bagCount">0</span>
-        </button>
-        <button type="button" class="nav-btn" id="themeBtn">داكن</button>
-      </div>
+  <!-- Clean Spatial HUD -->
+  <header class="hud-top">
+    <a href="#" class="brand" id="resetHomeBtn">
+      <img src="./images/figma/Logo.png" alt="أصالة" />
+      <span class="brand-copy">
+        <span class="brand-name">أصالة</span>
+        <span class="brand-tag">المتحف السوري التفاعلي</span>
+      </span>
+    </a>
+
+    <div class="mode-switch" role="tablist" aria-label="أوضاع العرض ثلاثية الأبعاد">
+      <button type="button" role="tab" class="mode-btn active" data-mode="rotunda">القبّة</button>
+      <button type="button" role="tab" class="mode-btn" data-mode="helix">الحلزون</button>
+      <button type="button" role="tab" class="mode-btn" data-mode="panorama">الساحة</button>
     </div>
-    <div class="nav-progress" id="navProgress"></div>
+
+    <div class="hud-right">
+      <button type="button" class="icon-pill" id="orbitToggle" aria-pressed="true">دوران: مفعّل</button>
+      <button type="button" class="icon-pill" id="bagBtn">
+        <span>الحقيبة</span>
+        <span class="bag-dot" id="bagCount">0</span>
+      </button>
+    </div>
   </header>
 
-  <aside class="chapter-rail" aria-label="الفصول">
-    <button type="button" class="c-dot active" data-goto="hero" aria-label="القبة"></button>
-    <button type="button" class="c-dot" data-goto="manifesto" aria-label="البيان"></button>
-    <button type="button" class="c-dot" data-goto="pillars" aria-label="الركائز"></button>
-    <button type="button" class="c-dot" data-goto="syria" aria-label="اكتشف سوريا"></button>
-    <button type="button" class="c-dot" data-goto="museum" aria-label="المتحف"></button>
-    <button type="button" class="c-dot" data-goto="spiral" aria-label="الأرشيف"></button>
-    <button type="button" class="c-dot" data-goto="atelier" aria-label="الحرف"></button>
-    <button type="button" class="c-dot" data-goto="app" aria-label="التطبيق"></button>
-  </aside>
-
-  <main>
-    <!-- ACT I: Dome Sanctuary -->
-    <section class="hero-track" id="hero">
-      <div class="hero-pin">
-        <div class="hero-dome" id="heroDome"></div>
-        <canvas class="hero-motes" id="motesCanvas" aria-hidden="true"></canvas>
-        <div class="hero-content" id="heroContent">
-          <span class="hero-eyebrow">التراث والحرف اليدوية السورية</span>
-          <h1 class="hero-title">
-            <span class="l1">حكاية وطن</span>
-            <span class="l2">تُروى بالفن</span>
-          </h1>
-          <p class="hero-sub">جولة رقمية متصلة تحتفي بأيدي الحرفيين السوريين في دمشق وحلب وتدمر وحماة.</p>
-        </div>
-        <a href="#manifesto" class="hero-scroll" id="heroScroll">↓ مرّر لاكتشاف القصة</a>
-        <div class="hero-iris" id="heroIris"></div>
-      </div>
-    </section>
-
-    <!-- ACT II: Scroll-Illuminated Manifesto -->
-    <section class="manifesto-sec" id="manifesto">
-      <span class="kicker">بيان أصالة</span>
-      <p class="manifesto-text" id="manifestoText"></p>
-    </section>
-
-    <!-- ACT III: Balanced 4-Pillar Editorial Index -->
-    <section class="pillars-sec" id="pillars">
-      <div class="container">
-        <div class="section-top">
-          <div>
-            <span class="kicker">العالم الكامل</span>
-            <h2 class="h2-editorial">أربع ركائز</h2>
-          </div>
-          <p class="section-lead">مرّر المؤشر على أي ركيزة لتطفو قطعتها أمامك بسلاسة، وتصفّح أركان منصة «أصالة» بصفحة واحدة متصلة.</p>
-        </div>
-        <div class="pillar-list">
-          <a href="#atelier" class="pillar-row" data-img="./images/categories/حرفيين-removebg-preview.png">
-            <span class="pillar-idx">٠١</span>
-            <span class="pillar-name">الحرفيون</span>
-            <span class="pillar-desc">أساتذة النقش والنسيج والزجاج والصدف في ورَش الشام وحلب</span>
-            <span class="pillar-arrow">←</span>
-          </a>
-          <a href="#atelier" class="pillar-row" data-img="./images/categories/متاجر-removebg-preview.png">
-            <span class="pillar-idx">٠٢</span>
-            <span class="pillar-name">المتاجر</span>
-            <span class="pillar-desc">دكاكين تراثية منتقاة تحفظ ذاكرة الأسواق الدمشقية القديمة</span>
-            <span class="pillar-arrow">←</span>
-          </a>
-          <a href="#featured-mortar" class="pillar-row" data-img="./images/categories/منتجات-removebg-preview.png">
-            <span class="pillar-idx">٠٣</span>
-            <span class="pillar-name">المنتجات</span>
-            <span class="pillar-desc">تحف يدوية موثّقة تحمل بصمة صانعها ومصدرها الأصلي</span>
-            <span class="pillar-arrow">←</span>
-          </a>
-          <a href="#app" class="pillar-row" data-img="./images/categories/تطبيق_أصالة-removebg-preview.png">
-            <span class="pillar-idx">٠٤</span>
-            <span class="pillar-name">تطبيق أصالة</span>
-            <span class="pillar-desc">المتحف الإلكتروني والسوق الحرفي في تجربة جوال واحدة</span>
-            <span class="pillar-arrow">←</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <div class="pillar-preview" id="pillarPreview" aria-hidden="true">
-      <img id="pillarPreviewImg" src="./images/categories/حرفيين-removebg-preview.png" alt="" />
-    </div>
-
-    <!-- ACT IV: Discover Syria — High-Res Non-Clipped Panorama -->
-    <section class="syria-track on-dark" id="syria">
-      <div class="syria-pin">
-        <div class="syria-top">
-          <div>
-            <div class="syria-coords" id="syriaCoords" dir="rtl">دمشق القديمة • 33.51° ش، 36.27° ق</div>
-            <h2>اكتشف سوريا</h2>
-          </div>
-          <div class="syria-meter">
-            <span id="syriaIdx">01</span>
-            <span class="syria-bar"><span class="syria-bar-fill" id="syriaFill"></span></span>
-            <span class="total">04</span>
-          </div>
-        </div>
-        <div class="syria-rail" id="syriaRail">
-          <figure class="s-panel">
-            <img src="./images/discover-syria-banner.jpg" alt="سحر الحضارة الشامية" />
-            <figcaption class="s-cap"><small>٠١ / المشهد العام</small><h3>سحر الحضارة الشامية</h3></figcaption>
-          </figure>
-          <figure class="s-panel">
-            <img src="./images/figma/palmyra-tetrapylon.png" alt="تدمر التترابيلون" />
-            <figcaption class="s-cap"><small>٠٢ / البادية السورية</small><h3>تدمر — التترابيلون</h3></figcaption>
-          </figure>
-          <figure class="s-panel">
-            <img src="./images/products/Gemini_Generated_Image_zhsapyzhsapyzhsa%20(2).png" alt="صبّانة حلب التاريخية" />
-            <figcaption class="s-cap"><small>٠٣ / حلب القديمة</small><h3>صبّانات صابون الغار العريقة</h3></figcaption>
-          </figure>
-          <figure class="s-panel">
-            <img src="./images/products/Gemini_Generated_Image_zhsapyzhsapyzhsa%20(3).png" alt="فناء بيت حموي" />
-            <figcaption class="s-cap"><small>٠٤ / حماة</small><h3>أفنية البيوت التراثية والتطريز</h3></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT V: Museum Exhibition Split + Real Optical 2.2x Loupe -->
-    <section class="museum-sec" id="museum">
-      <div class="museum-split">
-        <div class="museum-left">
-          <span class="kicker">متحف أصالة الإلكتروني</span>
-          <h2 class="h2-editorial" style="margin-bottom:1.5rem">ذاكرةٌ تلمسها العين</h2>
-
-          <article class="m-step active" data-m="0">
-            <span class="m-num">اللوحة ٠١</span>
-            <h3>الفسيفساء الدمشقية</h3>
-            <p>حرفي سوري في ورشته بدمشق القديمة يضع قطع الزجاج الملون والأحجار الدقيقة بعناية فائقة لتشكيل لوحة فسيفساء معقدة.</p>
-            <div class="m-specs">
-              <div><strong>المكان</strong>دمشق القديمة</div>
-              <div><strong>الخامة</strong>زجاج ملون وحجر دقيق</div>
-            </div>
-          </article>
-
-          <article class="m-step" data-m="1">
-            <span class="m-num">اللوحة ٠٢</span>
-            <h3>نفخ الزجاج الدمشقي</h3>
-            <p>داخل ورشة تاريخية في حي الخضراء، يشكّل الحرفي مزهرية زجاجية زرقاء داكنة مستخدماً الأنبوب المعدني أمام فرن الطين المتوهج.</p>
-            <div class="m-specs">
-              <div><strong>المكان</strong>حي الخضراء — دمشق</div>
-              <div><strong>التقنية</strong>نفخ يدوي أمام الفرن</div>
-            </div>
-          </article>
-
-          <article class="m-step" data-m="2">
-            <span class="m-num">اللوحة ٠٣</span>
-            <h3>التطعيم بالصدف والماركتري</h3>
-            <p>في بيت دمشقي قديم، تُجمَّع قشور صدف اللؤلؤ مع أخشاب الجوز المتباينة لتطعيم لوحة هندسية متقنة التناظر.</p>
-            <div class="m-specs">
-              <div><strong>المكان</strong>بيت دمشقي قديم</div>
-              <div><strong>الخامة</strong>صدف اللؤلؤ وخشب الجوز</div>
-            </div>
-          </article>
-        </div>
-
-        <div class="museum-right" id="museumStage">
-          <img class="active" data-m="0" src="./images/products/Gemini_Generated_Image_pkdubypkdubypkdu.png" alt="الفسيفساء الدمشقية" />
-          <img data-m="1" src="./images/products/Gemini_Generated_Image_zhsapyzhsapyzhsa.png" alt="نفخ الزجاج الدمشقي" />
-          <img data-m="2" src="./images/products/Gemini_Generated_Image_zhsapyzhsapyzhsa%20(1).png" alt="التطعيم بالصدف والماركتري" />
-          <div class="museum-veil"></div>
-          <div class="loupe" id="loupe" aria-hidden="true"></div>
-          <div class="museum-cap">
-            <h4 id="museumCapTitle">الفسيفساء الدمشقية</h4>
-            <span class="loupe-badge">مرّر للتكبير البصري 2.2×</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT VI: Clean Separated Spiral Archive (Zero Collisions!) -->
-    <section class="spiral-track" id="spiral">
-      <div class="spiral-pin">
-        <div class="spiral-field" id="spiralField"></div>
-        <div class="spiral-footer-band">
-          <span class="kicker">الأرشيف الحرفي الحي</span>
-          <h2>أصالة</h2>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT VII: Balanced 12-Col Craft Gallery (6+6, 4+4+4, 4+4+4) -->
-    <section class="atelier-sec on-dark" id="atelier">
-      <div class="atelier-head">
-        <div>
-          <span class="kicker">ذاكرة الحرف اليدوية</span>
-          <h2 class="h2-editorial" style="margin:0">وثائقي الحِرف الثماني</h2>
-        </div>
-        <div class="atelier-tabs" id="atelierTabs"></div>
-      </div>
-      <div class="atelier-grid" id="atelierGrid"></div>
-    </section>
-
-    <!-- ACT VIII: Real Featured Product (brass-mortar-1.png) -->
-    <section class="spotlight-product" id="featured-mortar">
-      <div class="sp-product-card">
-        <div class="sp-product-img">
-          <img src="./images/products/brass-mortar-photo.png" alt="مدق هاون نحاس محفور يدوياً" />
-        </div>
-        <div>
-          <span class="kicker">قطعة مختارة للاقتناء</span>
-          <h2 class="h2-editorial">مدق هاون نحاس محفور يدوياً</h2>
-          <p style="color:var(--muted);line-height:1.85;margin:0 0 1.2rem">
-            مصنوع من النحاس الصلب بنقوش تراثية تعكس ذاكرة البيت الشامي؛ مثالي كقطعة ديكور فاخرة أو للاستخدام اليومي الأصيل.
-          </p>
-          <div style="font-family:var(--font-display);font-size:2rem;font-weight:700;color:#9e7e36;margin-bottom:1.5rem">١٬٢٠٠٬٠٠٠ ل.س</div>
-          <button type="button" class="cta-primary" id="addMortarBtn">أضف إلى الحقيبة</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Heritage Numbers -->
-    <section class="legacy-sec">
-      <div class="legacy-grid">
-        <div class="l-item"><div class="l-num" data-count="4000" data-prefix="+">0</div><div class="l-label">عام من التراث والحضارة السورية</div></div>
-        <div class="l-item"><div class="l-num" data-count="8">0</div><div class="l-label">حرف سورية موثّقة بالصور</div></div>
-        <div class="l-item"><div class="l-num" data-count="100" data-suffix="%">0</div><div class="l-label">صنعة يدوية مباشرة من الحرفي</div></div>
-      </div>
-    </section>
-
-    <!-- App Showcase -->
-    <section class="app-sec" id="app">
-      <div class="app-inner">
-        <div>
-          <span class="kicker">تجربة الهاتف</span>
-          <h2 class="h2-editorial">تراث سوريا في متناول يدك</h2>
-          <p style="color:var(--muted);line-height:1.85;margin:0 0 1.8rem;max-width:34rem">
-            تواصل مباشرةً مع الحرفيين، تجوّل في المتحف الإلكتروني، واقتنِ قطعك المفضلة من قلب الشام وحلب وتدمر وحماة.
-          </p>
-          <a href="#hero" class="cta-primary">العودة إلى البداية ↑</a>
-        </div>
-        <div class="app-mock" id="appMock">
-          <img src="./images/categories/تطبيق_أصالة-removebg-preview.png" alt="تطبيق أصالة" />
-        </div>
-      </div>
-    </section>
+  <!-- Interactive 3D World -->
+  <main class="viewport-3d" id="viewport" aria-label="معرض ثلاثي الأبعاد للحرف السورية">
+    <div class="world" id="world"></div>
   </main>
 
-  <footer>
-    <div class="foot-wrap">
-      <div class="foot-brand">
-        <img src="./images/figma/Logo.png" alt="أصالة" />
-        <span>أصالة</span>
-      </div>
-      <div class="foot-links">
-        <a href="#manifesto">البيان</a>
-        <a href="#syria">اكتشف سوريا</a>
-        <a href="#museum">المتحف</a>
-        <a href="#spiral">الأرشيف</a>
-        <a href="#atelier">الحرف</a>
-      </div>
-      <span style="font-size:0.84rem">حكاية وطن تُروى بالفن</span>
+  <!-- Whispered interaction cue -->
+  <div class="drag-cue" aria-hidden="true">اسحب أو مرّر العجلة للتنقل • انقر على أي لوحة للدخول</div>
+
+  <!-- Bottom Editorial Spotlight -->
+  <footer class="hud-bottom">
+    <div class="active-meta">
+      <div class="meta-place" id="metaPlace">سوق النحاسين — دمشق</div>
+      <h1 class="meta-title" id="metaTitle">نقش النحاس في سوق دمشق</h1>
+      <p class="meta-sub" id="metaSub">٠١ / ١٠ — حكاية وطن تُروى بالفن</p>
+    </div>
+    <div class="hud-controls">
+      <button type="button" class="arrow-btn" id="prevBtn" aria-label="السابق">→</button>
+      <button type="button" class="cta-enter" id="enterBtn">ادخل الحكاية ←</button>
+      <button type="button" class="arrow-btn" id="nextBtn" aria-label="التالي">←</button>
     </div>
   </footer>
 
-  <!-- Slide-Over Detail / Bag Sheet -->
-  <div class="scrim" id="scrim"></div>
-  <aside class="sheet" id="sheet" aria-hidden="true"></aside>
+  <!-- Full-Screen Monograph Fly-In View -->
+  <section class="monograph" id="monograph" aria-hidden="true">
+    <div class="mono-visual" id="monoVisual">
+      <img id="monoImg" src="./images/products/Gemini_Generated_Image_pkdubypkdubypkdu%20(3).png" alt="" />
+      <div class="loupe" id="loupe" aria-hidden="true"></div>
+      <span class="loupe-tip">مرّر المؤشر للتكبير البصري 2.4×</span>
+    </div>
+    <div class="mono-body">
+      <div class="mono-top">
+        <span class="mono-num" id="monoNum">اللوحة ٠١ / ١٠</span>
+        <button type="button" class="mono-close" id="monoClose">العودة للمعرض ✕</button>
+      </div>
+      <div class="meta-place" id="monoPlace"></div>
+      <h2 class="mono-title" id="monoTitle"></h2>
+      <p class="mono-desc" id="monoDesc"></p>
+      <div class="mono-specs">
+        <div><strong>الحرفة / التصنيف</strong><span id="monoCat"></span></div>
+        <div><strong>الموقع الجغرافي</strong><span id="monoCoords"></span></div>
+      </div>
+      <div class="mono-price" id="monoPrice"></div>
+      <div class="mono-actions">
+        <button type="button" class="cta-enter" id="monoAddBtn">اقتنِ قطعة من هذه الحرفة</button>
+        <button type="button" class="icon-pill" id="monoPrevBtn">→ السابقة</button>
+        <button type="button" class="icon-pill" id="monoNextBtn">التالية ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-Over Bag Drawer -->
+  <div class="bag-scrim" id="bagScrim"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-hidden="true">
+    <div class="mono-top">
+      <h3 style="margin:0;font-family:var(--font-display);font-size:1.75rem;color:var(--gold-hi)">الحقيبة</h3>
+      <button type="button" class="mono-close" id="bagClose">إغلاق ✕</button>
+    </div>
+    <div id="bagList" style="flex:1;overflow-y:auto"></div>
+    <div id="bagFoot"></div>
+  </aside>
 
   <script>
     (function () {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const isFine = window.matchMedia('(pointer: fine)').matches;
 
-      // Accurate titles, cities & descriptions directly from images.description.json!
-      const CRAFTS = [
+      // 10 Authentic Curated Syrian Heritage & Craft Exhibits (exact descriptions from images.description.json)
+      const EXHIBITS = [
         {
-          id: 4, wide: true, city: 'سوق النحاسين — دمشق', cat: 'نحاسيات', title: 'نقش النحاس في سوق دمشق',
-          desc: 'يجلس الحرفي الماهر في سوق النحاسين بدمشق القديمة وينقش بتركيز تصميمات إسلامية معقدة على صينية نحاسية كبيرة محاطاً بأدواته.',
+          id: 1, num: '٠١', city: 'سوق النحاسين — دمشق', coords: '33.5112° ش، 36.3060° ق', cat: 'نحاسيات',
+          title: 'نقش النحاس في سوق دمشق',
+          desc: 'في سوق النحاسين بدمشق القديمة، يجلس الحرفي الماهر وينقش بتركيز تصميمات إسلامية معقدة على صينية نحاسية كبيرة، محاطاً بأدواته وقطع نحاسية لامعة تعكس حيوية السوق العريق.',
           priceNum: 1200000, price: '1,200,000 ل.س',
           img: './images/products/Gemini_Generated_Image_pkdubypkdubypkdu%20(3).png',
         },
         {
-          id: 6, wide: true, city: 'بيت دمشقي قديم', cat: 'أعمال خشبية', title: 'التطعيم بالصدف والماركتري',
-          desc: 'حرفي يجمّع قشوراً رقيقة من صدف اللؤلؤ مع أخشاب الجوز المتباينة لتطعيم لوحة خشبية هندسية دقيقة داخل بيت دمشقي قديم.',
-          priceNum: 1100000, price: '1,100,000 ل.س',
-          img: './images/products/Gemini_Generated_Image_zhsapyzhsapyzhsa%20(1).png',
-        },
-        {
-          id: 1, wide: false, city: 'دمشق القديمة', cat: 'فسيفساء', title: 'الفسيفساء الدمشقية المعقدة',
-          desc: 'حرفي سوري يعمل بتركيز شديد على لوحة فسيفساء معقدة واضعاً قطع الزجاج الملون والأحجار الدقيقة بعناية فائقة.',
+          id: 2, num: '٠٢', city: 'دمشق القديمة', coords: '33.5138° ش، 36.2765° ق', cat: 'فسيفساء',
+          title: 'الفسيفساء الدمشقية المعقدة',
+          desc: 'حرفي سوري متقدم في السن داخل ورشته بدمشق القديمة، يعمل بتركيز شديد على لوحة فسيفساء معقدة، واضعاً قطع الزجاج الملون والأحجار الدقيقة بعناية فائقة.',
           priceNum: 850000, price: '850,000 ل.س',
           img: './images/products/Gemini_Generated_Image_pkdubypkdubypkdu.png',
         },
         {
-          id: 2, wide: false, city: 'حلب', cat: 'خزف وفخار', title: 'الخزف الحلبي التقليدي',
-          desc: 'ورشة عائلية في حلب حيث تشكّل الحرفية جرة فخارية على العجلة الدوارة وسط أوانٍ مزينة بالنقوش الزرقاء والفيروزية.',
+          id: 3, num: '٠٣', city: 'حلب', coords: '36.2021° ش، 37.1343° ق', cat: 'خزف وفخار',
+          title: 'الخزف الحلبي التقليدي',
+          desc: 'داخل ورشة خزف عائلية في حلب، تشكّل حرفية سورية جرة فخارية على عجلة دوارة وسط رفوف مليئة بالأواني المزينة بالنقوش الحلبية الزرقاء والفيروزية.',
           priceNum: 650000, price: '650,000 ل.س',
           img: './images/products/Gemini_Generated_Image_pkdubypkdubypkdu%20(1).png',
         },
         {
-          id: 3, wide: false, city: 'واحة تدمر', cat: 'منسوجات', title: 'النسيج البدوي في تدمر',
-          desc: 'امرأتان بدويتان تنسجان معاً سجادة كيليم بألوان زاهية ونقوش تدمرية فريدة على نول خشبي عمودي أمام أعمدة تدمر الأثرية.',
+          id: 4, num: '٠٤', city: 'واحة تدمر', coords: '34.5515° ش، 38.2686° ق', cat: 'منسوجات',
+          title: 'النسيج البدوي في تدمر',
+          desc: 'امرأتان بدويتان تعملان معاً على نول خشبي عمودي كبير في واحة تدمر، لتنسجا سجادة كيليم بألوان زاهية ونقوش تدمرية فريدة مع ظهور أعمدة تدمر في الخلفية.',
           priceNum: 1500000, price: '1,500,000 ل.س',
           img: './images/products/Gemini_Generated_Image_pkdubypkdubypkdu%20(2).png',
         },
         {
-          id: 5, wide: false, city: 'حي الخضراء — دمشق', cat: 'زجاجيات', title: 'نفخ الزجاج الدمشقي',
-          desc: 'ينفخ الحرفي الزجاج المنصهر أمام فرن الطين المتوهج لتشكيل مزهرية زرقاء داكنة وشفافة بأنبوب معدني طويل.',
+          id: 5, num: '٠٥', city: 'حي الخضراء — دمشق', coords: '33.5089° ش، 36.3144° ق', cat: 'زجاجيات',
+          title: 'نفخ الزجاج الدمشقي',
+          desc: 'حرفي داخل ورشة تاريخية في حي الخضراء بدمشق ينفخ قطعة من الزجاج المنصهر لتشكيل مزهرية زرقاء داكنة وشفافة أمام فرن الطين المتوهج.',
           priceNum: 750000, price: '750,000 ل.س',
           img: './images/products/Gemini_Generated_Image_zhsapyzhsapyzhsa.png',
         },
         {
-          id: 7, wide: false, city: 'صبّانة حلب', cat: 'طبيعيات', title: 'صناعة صابون الغار الحلبي',
-          desc: 'داخل صبّانة تاريخية ذات أقواس حجرية، يصبّ الحرفي الحلبي خليط صابون الغار الأخضر المتصاعد بخاره في قوالب الأرض.',
+          id: 6, num: '٠٦', city: 'بيت دمشقي قديم', coords: '33.5125° ش، 36.3081° ق', cat: 'ماركتري وصدف',
+          title: 'التطعيم بالصدف والماركتري',
+          desc: 'داخل بيت دمشقي قديم، يجمّع الحرفي قشوراً رقيقة من صدف اللؤلؤ وأخشاب الجوز المتباينة الألوان لتطعيم لوحة خشبية كبيرة بنقوش هندسية متوهجة.',
+          priceNum: 1100000, price: '1,100,000 ل.س',
+          img: './images/products/Gemini_Generated_Image_zhsapyzhsapyzhsa%20(1).png',
+        },
+        {
+          id: 7, num: '٠٧', city: 'صبّانة حلب التاريخية', coords: '36.1992° ش، 37.1620° ق', cat: 'منتجات طبيعية',
+          title: 'صناعة صابون الغار الحلبي',
+          desc: 'داخل صبّانة تاريخية ذات أقواس حجرية في حلب، يصبّ الحرفي خليط صابون الغار الأخضر السميك والبخار يتصاعد منه في قوالب خشبية ضخمة.',
           priceNum: 250000, price: '250,000 ل.س',
           img: './images/products/Gemini_Generated_Image_zhsapyzhsapyzhsa%20(2).png',
         },
         {
-          id: 8, wide: false, city: 'حماة', cat: 'منسوجات', title: 'التطريز اليدوي (الأغباني)',
-          desc: 'في فناء بيت حموي تغمره الشمس من عريشة العنب، تطرز سيدة سورية نقش الأغباني المعقد على حرير أزرق داكن.',
+          id: 8, num: '٠٨', city: 'حماة', coords: '35.1318° ش، 36.7578° ق', cat: 'تطريز',
+          title: 'التطريز اليدوي (الأغباني)',
+          desc: 'في فناء بيت حموي تغمره الشمس عبر عريشة العنب، تعمل سيدة سورية بتركيز على تطريز نقش الأغباني المعقد على قماش حريري أزرق داكن.',
           priceNum: 950000, price: '950,000 ل.س',
           img: './images/products/Gemini_Generated_Image_zhsapyzhsapyzhsa%20(3).png',
         },
+        {
+          id: 9, num: '٠٩', city: 'تدمر الأثرية', coords: '34.5515° ش، 38.2686° ق', cat: 'معالم وتاريخ',
+          title: 'بوابة التترابيلون في تدمر',
+          desc: 'صرح حجري شامخ يروي ازدهار عاصمة البادية السورية على طريق الحرير، يجمع بين هيبة العمارة القديمة ودفء رمال الصحراء.',
+          priceNum: 1200000, price: 'معرض رقمي',
+          img: './images/figma/palmyra-tetrapylon.png',
+        },
+        {
+          id: 10, num: '١٠', city: 'دمشق — قطعة مقتنيات', coords: 'سوق دمشق القديمة', cat: 'تحف جاهزة للطلب',
+          title: 'مدق هاون نحاس محفور يدوياً',
+          desc: 'مدق هاون نحاسي أصيل منقوش يدوياً بزخارف شرقية أنيقة؛ يجمع بين المتانة العملية والقيمة التراثية كقطعة ديكور فاخرة.',
+          priceNum: 1200000, price: '1,200,000 ل.س',
+          img: './images/products/brass-mortar-photo.png',
+        },
       ];
 
-      const MORTAR_PRODUCT = {
-        id: 101, city: 'دمشق القديمة', cat: 'نحاسيات', title: 'مدق هاون نحاس محفور يدوياً',
-        desc: 'قطعة أصيلة من النحاس الصلب بنقوش دمشقية تقليدية؛ جاهزة للاستخدام أو كتحفة ديكور تراثية.',
-        priceNum: 1200000, price: '1,200,000 ل.س',
-        img: './images/products/brass-mortar-photo.png',
-      };
-
-      const MUSEUM_META = [
-        { title: 'الفسيفساء الدمشقية', img: CRAFTS[2].img },
-        { title: 'نفخ الزجاج الدمشقي', img: CRAFTS[5].img },
-        { title: 'التطعيم بالصدف والماركتري', img: CRAFTS[1].img },
-      ];
-
-      const SYRIA_COORDS = [
-        'دمشق القديمة • 33.51° ش، 36.27° ق',
-        'تدمر — التترابيلون • 34.55° ش، 38.26° ق',
-        'حلب — صبّانة الغار • 36.20° ش، 37.13° ق',
-        'حماة — البيوت التراثية • 35.13° ش، 36.75° ق',
-      ];
-
-      /* Preloader exit fast */
+      const N = EXHIBITS.length;
+      const world = document.getElementById('world');
+      const domeBg = document.getElementById('domeBg');
+      const viewport = document.getElementById('viewport');
       const preloader = document.getElementById('preloader');
-      setTimeout(() => preloader.classList.add('done'), reduced ? 0 : 880);
 
-      /* Manifesto word-by-word illumination */
-      const manifesto = 'في أزقة دمشق القديمة، حيث يلتقي النحاس بالضوء، والصدف بالصبر، والزجاج بالنّفَس — تحيا حرفةٌ عمرها آلاف السنين، تُروى اليوم بروحٍ تليق بها.';
-      const mText = document.getElementById('manifestoText');
-      const mWords = manifesto.split(' ').map((word) => {
-        const s = document.createElement('span');
-        s.className = 'w';
-        s.textContent = word;
-        mText.appendChild(s);
-        return s;
+      // Exit preloader gracefully
+      setTimeout(() => preloader.classList.add('done'), reduced ? 0 : 920);
+
+      // Build 3D artifact nodes with smooth interpolated state
+      const cards = EXHIBITS.map((ex, i) => {
+        const el = document.createElement('div');
+        el.className = 'artifact';
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', `${ex.title} — ${ex.city}`);
+        el.innerHTML = `
+          <div class="artifact-frame">
+            <span class="art-index">${ex.num}</span>
+            <img src="${ex.img}" alt="${ex.title}" />
+          </div>
+          <div class="artifact-reflect" aria-hidden="true">
+            <img src="${ex.img}" alt="" />
+          </div>
+        `;
+        el.addEventListener('click', (e) => {
+          if (dragMoved) { e.preventDefault(); return; }
+          if (i === activeIdx) openMonograph(i);
+          else focusExhibit(i);
+        });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openMonograph(i);
+          }
+        });
+        world.appendChild(el);
+        return {
+          el,
+          x: 0, y: 0, z: -600, rx: 0, ry: 0, rz: 0, sc: 0.7, op: 0,
+        };
       });
 
-      /* Floating preview on pillar rows */
-      const pPreview = document.getElementById('pillarPreview');
-      const pPreviewImg = document.getElementById('pillarPreviewImg');
-      let ptrX = 0, ptrY = 0, pfX = 0, pfY = 0, pActive = false;
-      window.addEventListener('pointermove', (e) => { ptrX = e.clientX; ptrY = e.clientY; }, { passive: true });
-      document.querySelectorAll('.pillar-row').forEach((row) => {
-        row.addEventListener('pointerenter', () => {
-          pPreviewImg.src = row.dataset.img;
-          pActive = true;
-          pPreview.classList.add('show');
-        });
-        row.addEventListener('pointerleave', () => {
-          pActive = false;
-          pPreview.classList.remove('show');
+      // State
+      let mode = 'rotunda'; // 'rotunda' | 'helix' | 'panorama'
+      let targetAngle = 0;  // continuous index-space phase (in units of items!)
+      let currentAngle = 0;
+      let autoSpin = !reduced;
+      let activeIdx = 0;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartAngle = 0;
+      let dragMoved = false;
+      let velocity = 0;
+      let lastDragX = 0;
+      let ptrX = 0, ptrY = 0, sPtrX = 0, sPtrY = 0;
+      let monoOpen = false;
+      let monoIdx = 0;
+
+      const metaPlace = document.getElementById('metaPlace');
+      const metaTitle = document.getElementById('metaTitle');
+      const metaSub = document.getElementById('metaSub');
+
+      function updateSpotlight(idx) {
+        if (idx === activeIdx && updateSpotlight._init) return;
+        updateSpotlight._init = true;
+        activeIdx = idx;
+        const ex = EXHIBITS[idx];
+        metaPlace.textContent = ex.city;
+        metaTitle.textContent = ex.title;
+        metaSub.textContent = `${ex.num} / ١٠ — ${ex.cat} • ${ex.price}`;
+        cards.forEach((c, k) => c.el.classList.toggle('front', k === idx));
+      }
+      updateSpotlight(0);
+
+      function focusExhibit(i) {
+        // Shortest wrapped delta toward item i
+        let diff = i - (((targetAngle % N) + N) % N);
+        if (diff > N / 2) diff -= N;
+        if (diff < -N / 2) diff += N;
+        targetAngle += diff;
+      }
+
+      // Controls
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mode = btn.dataset.mode;
+          document.querySelectorAll('.mode-btn').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-selected', String(b === btn));
+          });
         });
       });
 
-      /* Museum sticky split + optical 2.2x magnifying loupe */
-      const mSteps = Array.from(document.querySelectorAll('.m-step'));
-      const mImgs = Array.from(document.querySelectorAll('#museumStage img'));
-      const mTitle = document.getElementById('museumCapTitle');
-      const museumStage = document.getElementById('museumStage');
+      const orbitToggle = document.getElementById('orbitToggle');
+      orbitToggle.addEventListener('click', () => {
+        autoSpin = !autoSpin;
+        orbitToggle.textContent = autoSpin ? 'دوران: مفعّل' : 'دوران: متوقف';
+        orbitToggle.setAttribute('aria-pressed', String(autoSpin));
+      });
+
+      document.getElementById('prevBtn').addEventListener('click', () => { targetAngle -= 1; });
+      document.getElementById('nextBtn').addEventListener('click', () => { targetAngle += 1; });
+      document.getElementById('enterBtn').addEventListener('click', () => openMonograph(activeIdx));
+      document.getElementById('resetHomeBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        closeMonograph();
+        mode = 'rotunda';
+        document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === 'rotunda'));
+        focusExhibit(0);
+      });
+
+      // Drag / Swipe / Wheel physics
+      viewport.addEventListener('pointerdown', (e) => {
+        if (monoOpen) return;
+        isDragging = true;
+        dragMoved = false;
+        dragStartX = lastDragX = e.clientX;
+        dragStartAngle = targetAngle;
+        velocity = 0;
+        viewport.classList.add('dragging');
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        ptrX = (e.clientX / window.innerWidth - 0.5) * 2;
+        ptrY = (e.clientY / window.innerHeight - 0.5) * 2;
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 6) dragMoved = true;
+        velocity = (e.clientX - lastDragX) * 0.0042;
+        lastDragX = e.clientX;
+        // Dragging right/left feels natural in RTL/LTR
+        targetAngle = dragStartAngle + dx * 0.0045;
+      }, { passive: true });
+
+      window.addEventListener('pointerup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove('dragging');
+        targetAngle += velocity * 14;
+      });
+
+      window.addEventListener('wheel', (e) => {
+        if (monoOpen || bagDrawer.classList.contains('open')) return;
+        const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        targetAngle += delta * 0.0022;
+      }, { passive: true });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeMonograph(); closeBag(); return; }
+        if (monoOpen) {
+          if (e.key === 'ArrowLeft') openMonograph((monoIdx + 1) % N);
+          if (e.key === 'ArrowRight') openMonograph((monoIdx - 1 + N) % N);
+          return;
+        }
+        if (e.key === 'ArrowLeft') targetAngle += 1;
+        if (e.key === 'ArrowRight') targetAngle -= 1;
+        if (e.key === 'Enter') openMonograph(activeIdx);
+      });
+
+      /* ===== Monograph Fly-In & 2.4x Optical Loupe ===== */
+      const monograph = document.getElementById('monograph');
+      const monoVisual = document.getElementById('monoVisual');
+      const monoImg = document.getElementById('monoImg');
       const loupe = document.getElementById('loupe');
 
-      function setMuseum(i) {
-        mSteps.forEach((s, k) => s.classList.toggle('active', k === i));
-        mImgs.forEach((im, k) => im.classList.toggle('active', k === i));
-        mTitle.textContent = MUSEUM_META[i].title;
-        loupe.style.backgroundImage = `url("${MUSEUM_META[i].img}")`;
+      function openMonograph(idx) {
+        monoIdx = ((idx % N) + N) % N;
+        const ex = EXHIBITS[monoIdx];
+        monoOpen = true;
+        monoImg.src = ex.img;
+        monoImg.alt = ex.title;
+        document.getElementById('monoNum').textContent = `اللوحة ${ex.num} / ١٠`;
+        document.getElementById('monoPlace').textContent = ex.city;
+        document.getElementById('monoTitle').textContent = ex.title;
+        document.getElementById('monoDesc').textContent = ex.desc;
+        document.getElementById('monoCat').textContent = ex.cat;
+        document.getElementById('monoCoords').textContent = ex.coords;
+        document.getElementById('monoPrice').textContent = ex.price;
+        document.getElementById('monoAddBtn').textContent = ex.id === 9 ? 'أضف إلى قائمة المفضلة' : 'اقتنِ قطعة من هذه الحرفة';
+        loupe.style.backgroundImage = `url("${ex.img}")`;
+        monograph.classList.add('open');
+        monograph.setAttribute('aria-hidden', 'false');
+        focusExhibit(monoIdx);
       }
-      setMuseum(0);
-      mSteps.forEach((s, i) => s.addEventListener('click', () => setMuseum(i)));
-      const mObs = new IntersectionObserver(
-        (entries) => entries.forEach((en) => en.isIntersecting && setMuseum(Number(en.target.dataset.m))),
-        { rootMargin: '-40% 0px -40% 0px' },
-      );
-      mSteps.forEach((s) => mObs.observe(s));
+      function closeMonograph() {
+        monoOpen = false;
+        loupe.classList.remove('show');
+        monograph.classList.remove('open');
+        monograph.setAttribute('aria-hidden', 'true');
+      }
+      document.getElementById('monoClose').addEventListener('click', closeMonograph);
+      document.getElementById('monoPrevBtn').addEventListener('click', () => openMonograph(monoIdx - 1));
+      document.getElementById('monoNextBtn').addEventListener('click', () => openMonograph(monoIdx + 1));
 
       if (isFine) {
-        museumStage.addEventListener('pointermove', (e) => {
-          const r = museumStage.getBoundingClientRect();
+        monoVisual.addEventListener('pointermove', (e) => {
+          const r = monoVisual.getBoundingClientRect();
           const x = e.clientX - r.left;
           const y = e.clientY - r.top;
-          const z = 2.2;
+          const z = 2.4;
           loupe.style.left = `${x}px`;
           loupe.style.top = `${y}px`;
           loupe.style.backgroundSize = `${r.width * z}px ${r.height * z}px`;
-          loupe.style.backgroundPosition = `${-(x * z - 84)}px ${-(y * z - 84)}px`;
+          loupe.style.backgroundPosition = `${-(x * z - 90)}px ${-(y * z - 90)}px`;
           loupe.classList.add('show');
         });
-        museumStage.addEventListener('pointerleave', () => loupe.classList.remove('show'));
+        monoVisual.addEventListener('pointerleave', () => loupe.classList.remove('show'));
       }
 
-      /* Build Spiral inside its own non-colliding .spiral-field container */
-      const spiralField = document.getElementById('spiralField');
-      const TILE_COUNT = 28;
-      const spTiles = [];
-      for (let i = 0; i < TILE_COUNT; i++) {
-        const it = CRAFTS[i % CRAFTS.length];
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'sp-tile';
-        btn.setAttribute('aria-label', it.title);
-        btn.innerHTML = `<img src="${it.img}" alt="${it.title}" />`;
-        btn.addEventListener('click', () => openItemSheet(it));
-        spiralField.appendChild(btn);
-        spTiles.push(btn);
-      }
-
-      /* Build Balanced 12-Col Atelier Grid (6+6, 4+4+4, 4+4+4) */
-      const tabsEl = document.getElementById('atelierTabs');
-      const gridEl = document.getElementById('atelierGrid');
-      const cats = ['الكل', ...Array.from(new Set(CRAFTS.map((c) => c.cat)))];
-
-      cats.forEach((cat, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `a-tab ${idx === 0 ? 'active' : ''}`;
-        btn.textContent = cat;
-        btn.addEventListener('click', () => {
-          tabsEl.querySelectorAll('.a-tab').forEach((x) => x.classList.toggle('active', x === btn));
-          gridEl.querySelectorAll('.a-card').forEach((c) => {
-            c.classList.toggle('hidden', cat !== 'الكل' && c.dataset.cat !== cat);
-          });
-        });
-        tabsEl.appendChild(btn);
-      });
-
-      CRAFTS.forEach((it) => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = `a-card ${it.wide ? 'wide' : ''}`;
-        card.dataset.cat = it.cat;
-        card.innerHTML = `
-          <div class="a-img"><img src="${it.img}" alt="${it.title}" /></div>
-          <div class="a-body">
-            <div class="a-meta">
-              <span class="a-cat">${it.cat}</span>
-              <span class="a-city">${it.city}</span>
-            </div>
-            <h3 class="a-title">${it.title}</h3>
-            <div class="a-row">
-              <span class="a-price">${it.price}</span>
-              <span class="a-link">تفاصيل الحرفة ←</span>
-            </div>
-          </div>`;
-        card.addEventListener('click', () => openItemSheet(it));
-        gridEl.appendChild(card);
-      });
-
-      /* Bag / Slide-Over Sheet */
+      /* ===== Bag Drawer ===== */
       const bag = [];
+      const bagDrawer = document.getElementById('bagDrawer');
+      const bagScrim = document.getElementById('bagScrim');
       const bagCount = document.getElementById('bagCount');
-      const sheet = document.getElementById('sheet');
-      const scrim = document.getElementById('scrim');
-      const syncBag = () => { bagCount.textContent = String(bag.reduce((s, x) => s + x.qty, 0)); };
-      const closeSheet = () => {
-        sheet.classList.remove('open');
-        scrim.classList.remove('open');
-        sheet.setAttribute('aria-hidden', 'true');
-      };
-      scrim.addEventListener('click', closeSheet);
+      const bagList = document.getElementById('bagList');
+      const bagFoot = document.getElementById('bagFoot');
 
-      function addToBag(item, size) {
-        const hit = bag.find((x) => x.id === item.id && x.size === size);
-        if (hit) hit.qty += 1;
-        else bag.push({ ...item, size, qty: 1 });
-        syncBag();
-      }
-
-      document.getElementById('addMortarBtn').addEventListener('click', () => {
-        addToBag(MORTAR_PRODUCT, 'متوسط');
-        openBagSheet();
-      });
-
-      function openItemSheet(item) {
-        let size = 'متوسط';
-        sheet.innerHTML = `
-          <img class="sheet-img" src="${item.img}" alt="${item.title}" />
-          <div class="sheet-body">
-            <div class="sheet-top">
-              <span class="kicker" style="margin:0">${item.cat} • ${item.city}</span>
-              <button type="button" class="sheet-close" id="shClose">إغلاق ✕</button>
+      function renderBag() {
+        bagCount.textContent = String(bag.reduce((s, x) => s + x.qty, 0));
+        if (bag.length === 0) {
+          bagList.innerHTML = `<p style="color:var(--ivory-muted);text-align:center;margin-top:3rem">الحقيبة فارغة حالياً — اختر قطعة من المتحف.</p>`;
+          bagFoot.innerHTML = '';
+          return;
+        }
+        bagList.innerHTML = bag.map((b, i) => `
+          <div class="bag-row">
+            <img src="${b.img}" alt="${b.title}" />
+            <div style="flex:1;min-width:0">
+              <div style="font-weight:700;font-size:0.9rem">${b.title}</div>
+              <div style="font-size:0.78rem;color:var(--ivory-muted)">${b.qty} × ${b.priceNum.toLocaleString('ar-SY')} ل.س</div>
             </div>
-            <h3 class="sheet-title">${item.title}</h3>
-            <p style="margin:0;color:var(--muted);line-height:1.8">${item.desc}</p>
-            <strong style="font-family:var(--font-display);font-size:1.65rem;color:#9e7e36">${item.price}</strong>
-            <div class="opt-group" id="szGrp">
-              ${['صغير', 'متوسط', 'كبير'].map((s) => `<button type="button" class="opt-pill ${s === size ? 'active' : ''}" data-s="${s}">${s}</button>`).join('')}
-            </div>
-            <button type="button" class="sheet-cta" id="shAdd">أضف إلى الحقيبة</button>
-          </div>`;
-        sheet.querySelector('#shClose').addEventListener('click', closeSheet);
-        sheet.querySelectorAll('#szGrp .opt-pill').forEach((b) => {
-          b.addEventListener('click', () => {
-            size = b.dataset.s;
-            sheet.querySelectorAll('#szGrp .opt-pill').forEach((x) => x.classList.toggle('active', x === b));
-          });
-        });
-        sheet.querySelector('#shAdd').addEventListener('click', (e) => {
-          addToBag(item, size);
-          e.currentTarget.textContent = '✓ أُضيف — فتح الحقيبة';
-          e.currentTarget.onclick = openBagSheet;
-        });
-        sheet.classList.add('open');
-        scrim.classList.add('open');
-        sheet.setAttribute('aria-hidden', 'false');
-      }
-
-      function openBagSheet() {
-        const total = bag.reduce((s, x) => s + x.priceNum * x.qty, 0);
-        sheet.innerHTML = `
-          <div class="sheet-body">
-            <div class="sheet-top">
-              <h3 class="sheet-title">الحقيبة</h3>
-              <button type="button" class="sheet-close" id="shClose">إغلاق ✕</button>
-            </div>
-            ${
-              bag.length === 0
-                ? `<p style="color:var(--muted);text-align:center;margin:2.5rem 0">الحقيبة فارغة حالياً.</p>`
-                : `<div>${bag.map((b, i) => `
-                  <div class="bag-row">
-                    <img src="${b.img}" alt="${b.title}" />
-                    <div style="flex:1;min-width:0">
-                      <div style="font-weight:700;font-size:0.9rem">${b.title}</div>
-                      <div style="font-size:0.78rem;color:var(--muted)">${b.size} × ${b.qty} — ${(b.priceNum * b.qty).toLocaleString('ar-SY')} ل.س</div>
-                    </div>
-                    <button type="button" class="opt-pill" data-rm="${i}">حذف</button>
-                  </div>`).join('')}</div>
-                  <div style="margin-top:auto;padding-top:1rem;border-top:1px solid var(--hairline);display:flex;flex-direction:column;gap:0.85rem">
-                    <div style="display:flex;justify-content:space-between;font-family:var(--font-display);font-size:1.45rem;font-weight:700">
-                      <span>الإجمالي</span><span style="color:#9e7e36">${total.toLocaleString('ar-SY')} ل.س</span>
-                    </div>
-                    <button type="button" class="sheet-cta" id="shDone">تأكيد الطلب (معاينة)</button>
-                  </div>`
-            }
-          </div>`;
-        sheet.querySelector('#shClose').addEventListener('click', closeSheet);
-        sheet.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => {
+            <button type="button" class="mono-close" style="padding:0.25rem 0.7rem" data-rm="${i}">حذف</button>
+          </div>`).join('');
+        bagList.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => {
           bag.splice(Number(b.dataset.rm), 1);
-          syncBag();
-          openBagSheet();
+          renderBag();
         }));
-        const done = sheet.querySelector('#shDone');
-        if (done) done.addEventListener('click', () => { bag.length = 0; syncBag(); done.textContent = '✓ تم تأكيد الطلب التجريبي!'; });
-        sheet.classList.add('open');
-        scrim.classList.add('open');
-        sheet.setAttribute('aria-hidden', 'false');
+        const total = bag.reduce((s, x) => s + x.priceNum * x.qty, 0);
+        bagFoot.innerHTML = `
+          <div style="border-top:1px solid rgba(212,181,106,0.28);padding-top:1rem;display:flex;flex-direction:column;gap:0.85rem">
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-display);font-size:1.5rem">
+              <span>الإجمالي</span><span style="color:var(--gold-hi)">${total.toLocaleString('ar-SY')} ل.س</span>
+            </div>
+            <button type="button" class="cta-enter" style="justify-content:center" id="bagConfirm">تأكيد الطلب (معاينة)</button>
+          </div>`;
+        bagFoot.querySelector('#bagConfirm').addEventListener('click', (e) => {
+          bag.length = 0;
+          renderBag();
+          e.currentTarget.textContent = '✓ تم تأكيد طلبك التجريبي!';
+        });
       }
-      document.getElementById('bagBtn').addEventListener('click', openBagSheet);
+      function openBag() { renderBag(); bagDrawer.classList.add('open'); bagScrim.classList.add('open'); bagDrawer.setAttribute('aria-hidden', 'false'); }
+      function closeBag() { bagDrawer.classList.remove('open'); bagScrim.classList.remove('open'); bagDrawer.setAttribute('aria-hidden', 'true'); }
+      document.getElementById('bagBtn').addEventListener('click', openBag);
+      document.getElementById('bagClose').addEventListener('click', closeBag);
+      bagScrim.addEventListener('click', closeBag);
 
-      /* Theme Toggle */
-      const themeBtn = document.getElementById('themeBtn');
-      themeBtn.addEventListener('click', () => {
-        const root = document.documentElement;
-        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-        root.dataset.theme = next;
-        themeBtn.textContent = next === 'light' ? 'داكن' : 'فاتح';
+      document.getElementById('monoAddBtn').addEventListener('click', () => {
+        const ex = EXHIBITS[monoIdx];
+        const hit = bag.find((x) => x.id === ex.id);
+        if (hit) hit.qty += 1;
+        else bag.push({ ...ex, qty: 1 });
+        renderBag();
+        openBag();
       });
 
-      /* Counters */
-      const cntObs = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          const el = en.target;
-          cntObs.unobserve(el);
-          const target = Number(el.dataset.count);
-          const pre = el.dataset.prefix || '';
-          const suf = el.dataset.suffix || '';
-          const t0 = performance.now();
-          const step = (now) => {
-            const p = Math.min(1, (now - t0) / 1300);
-            el.textContent = `${pre}${Math.round(target * (1 - Math.pow(1 - p, 4))).toLocaleString('en-US')}${suf}`;
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        });
-      }, { threshold: 0.4 });
-      document.querySelectorAll('[data-count]').forEach((el) => cntObs.observe(el));
-
-      /* Active Section Indicator */
-      const SECS = ['hero', 'manifesto', 'pillars', 'syria', 'museum', 'spiral', 'atelier', 'app'];
-      const dots = Array.from(document.querySelectorAll('.c-dot'));
-      const navLinks = Array.from(document.querySelectorAll('#navMenu a'));
-      dots.forEach((d) => d.addEventListener('click', () => document.getElementById(d.dataset.goto)?.scrollIntoView({ behavior: 'smooth' })));
-      const secObs = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          dots.forEach((d) => d.classList.toggle('active', d.dataset.goto === en.target.id));
-          navLinks.forEach((a) => a.classList.toggle('active', a.dataset.sec === en.target.id));
-        });
-      }, { rootMargin: '-40% 0px -45% 0px' });
-      SECS.forEach((id) => { const el = document.getElementById(id); if (el) secObs.observe(el); });
-
-      /* Gentle Golden Motes on Dome */
-      const canvas = document.getElementById('motesCanvas');
+      /* ===== Floating Golden Dust Embers Canvas ===== */
+      const canvas = document.getElementById('dustCanvas');
       const ctx = canvas.getContext('2d');
       let cw = 0, ch = 0;
       const motes = [];
-      function resizeMotes() {
+      function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         cw = canvas.clientWidth; ch = canvas.clientHeight;
         canvas.width = Math.max(1, cw * dpr); canvas.height = Math.max(1, ch * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         motes.length = 0;
-        for (let i = 0; i < 24; i++) {
-          motes.push({ x: Math.random() * cw, y: Math.random() * ch, r: 0.7 + Math.random() * 1.6, vy: -0.09 - Math.random() * 0.2, a: 0.14 + Math.random() * 0.28, ph: Math.random() * 6.28 });
+        for (let i = 0; i < 42; i++) {
+          motes.push({
+            x: Math.random() * cw, y: Math.random() * ch,
+            z: 0.4 + Math.random() * 1.4,
+            r: 0.6 + Math.random() * 1.9,
+            vy: -0.08 - Math.random() * 0.24,
+            a: 0.14 + Math.random() * 0.42,
+            ph: Math.random() * 6.28,
+          });
         }
       }
-      resizeMotes();
-      window.addEventListener('resize', resizeMotes);
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
 
-      /* Unified Smooth rAF Scroll Loop */
-      const navProgress = document.getElementById('navProgress');
-      const heroTrack = document.getElementById('hero');
-      const heroDome = document.getElementById('heroDome');
-      const heroContent = document.getElementById('heroContent');
-      const heroScroll = document.getElementById('heroScroll');
-      const heroIris = document.getElementById('heroIris');
-      const manifestoSec = document.getElementById('manifesto');
-      const syriaTrack = document.getElementById('syria');
-      const syriaRail = document.getElementById('syriaRail');
-      const syriaPanels = Array.from(document.querySelectorAll('.s-panel'));
-      const syriaImgs = syriaPanels.map((p) => p.querySelector('img'));
-      const syriaFill = document.getElementById('syriaFill');
-      const syriaIdx = document.getElementById('syriaIdx');
-      const syriaCoords = document.getElementById('syriaCoords');
-      const spiralTrack = document.getElementById('spiral');
-      const appMock = document.getElementById('appMock');
+      /* ===== Master 60fps 3D Morph & Physics Engine ===== */
+      function render(now) {
+        if (autoSpin && !isDragging && !monoOpen && !reduced) {
+          targetAngle += mode === 'panorama' ? 0.0022 : 0.0018;
+        }
+        currentAngle += (targetAngle - currentAngle) * 0.075;
+        sPtrX += (ptrX - sPtrX) * 0.06;
+        sPtrY += (ptrY - sPtrY) * 0.06;
 
-      let smoothY = window.scrollY;
-      const c01 = (v) => Math.min(1, Math.max(0, v));
+        // Subtle living camera parallax on Dome sanctuary
+        domeBg.style.transform = `translate3d(${(-sPtrX * 18).toFixed(1)}px, ${(-sPtrY * 14).toFixed(1)}px, 0) scale(1.06) rotate(${(currentAngle * 2.2).toFixed(2)}deg)`;
 
-      function loop(now) {
-        smoothY += ((window.scrollY || 0) - smoothY) * (reduced ? 1 : 0.12);
-        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        navProgress.style.transform = `scaleX(${c01(smoothY / docH).toFixed(4)})`;
+        // Closest exhibit to front
+        const nearest = (((Math.round(currentAngle) % N) + N) % N);
+        updateSpotlight(nearest);
 
-        if (isFine && pActive) {
-          pfX += (ptrX - pfX) * 0.14;
-          pfY += (ptrY - pfY) * 0.14;
-          pPreview.style.transform = `translate3d(${pfX.toFixed(1)}px, ${pfY.toFixed(1)}px, 0) scale(1)`;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const cardW = cards[0].el.offsetWidth || 280;
+        const cardH = cards[0].el.offsetHeight || 360;
+        const radius = Math.max(360, Math.min(vw * 0.46, 620));
+
+        for (let i = 0; i < N; i++) {
+          // Signed shortest wrapped offset from current active phase
+          let rel = i - currentAngle;
+          rel = (((rel + N / 2) % N) + N) % N - N / 2;
+          const norm = rel / N;
+
+          let tx = 0, ty = -24, tz = 0, rx = 0, ry = 0, rz = 0, sc = 1, op = 1;
+
+          if (mode === 'rotunda') {
+            // Grand 3D Syrian Rotunda Ring
+            const ang = norm * Math.PI * 2;
+            tx = Math.sin(ang) * radius;
+            tz = Math.cos(ang) * radius - radius * 0.48;
+            ty = -26 + Math.sin(ang * 2 + now * 0.0005) * 14;
+            ry = -ang * (180 / Math.PI) * 0.88;
+            rx = -sPtrY * 4;
+            const depth01 = (Math.cos(ang) + 1) / 2;
+            sc = 0.62 + depth01 * 0.42;
+            op = 0.24 + Math.pow(depth01, 1.35) * 0.76;
+          } else if (mode === 'helix') {
+            // Ascending 3D Spatial Helix (Vertical Twisting Spiral)
+            const ang = rel * 0.72;
+            const hr = Math.max(240, Math.min(vw * 0.34, 430));
+            tx = Math.sin(ang) * hr;
+            ty = rel * (vh * 0.14) - 24;
+            tz = Math.cos(ang) * hr - 280;
+            ry = -ang * (180 / Math.PI) * 0.55;
+            rz = Math.sin(ang) * 5;
+            const front01 = Math.max(0, 1 - Math.abs(rel) / 4.2);
+            sc = 0.55 + front01 * 0.52;
+            op = Math.max(0.14, 1 - Math.abs(rel) / 5.2);
+          } else {
+            // Sweeping Tilted Panorama Gallery Wall
+            const spread = cardW * 1.12;
+            tx = rel * spread;
+            ty = -28 + Math.abs(rel) * 14;
+            tz = -Math.abs(rel) * 140 + 80;
+            ry = -Math.max(-36, Math.min(36, rel * 12));
+            rx = -sPtrY * 3;
+            const front01 = Math.max(0, 1 - Math.abs(rel) / 3.8);
+            sc = 0.76 + front01 * 0.3;
+            op = Math.max(0.1, 1 - Math.abs(rel) / 4.2);
+          }
+
+          // Smooth spring interpolation between modes!
+          const c = cards[i];
+          const k = 0.11;
+          c.x += (tx - c.x) * k;
+          c.y += (ty - c.y) * k;
+          c.z += (tz - c.z) * k;
+          c.rx += (rx - c.rx) * k;
+          c.ry += (ry - c.ry) * k;
+          c.rz += (rz - c.rz) * k;
+          c.sc += (sc - c.sc) * k;
+          c.op += (op - c.op) * k;
+
+          c.el.style.transform =
+            `translate3d(${(c.x - cardW / 2).toFixed(1)}px, ${(c.y - cardH / 2).toFixed(1)}px, ${c.z.toFixed(1)}px) ` +
+            `rotateX(${c.rx.toFixed(2)}deg) rotateY(${c.ry.toFixed(2)}deg) rotateZ(${c.rz.toFixed(2)}deg) scale(${c.sc.toFixed(3)})`;
+          c.el.style.opacity = c.op.toFixed(3);
+          c.el.style.zIndex = String(Math.round(c.z + 2000));
+          const blurPx = c.op < 0.55 ? (0.55 - c.op) * 5 : 0;
+          c.el.style.filter = blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px) brightness(${(0.6 + c.op * 0.4).toFixed(2)})` : 'none';
         }
 
-        // Act I: Dome zoom + iris handoff
-        const hSpan = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
-        const hp = c01(smoothY / hSpan);
-        if (!reduced) {
-          heroDome.style.transform = `scale(${(1.05 + hp * 0.2).toFixed(4)}) translate3d(0, ${(hp * 32).toFixed(1)}px, 0)`;
-          heroContent.style.transform = `translate3d(0, ${(-hp * 60).toFixed(1)}px, 0)`;
-          heroContent.style.opacity = c01(1 - hp * 2).toFixed(3);
-          heroScroll.style.opacity = c01(1 - hp * 4.5).toFixed(3);
-          heroIris.style.clipPath = `circle(${(Math.pow(c01((hp - 0.2) / 0.8), 1.4) * 145).toFixed(2)}% at 50% 52%)`;
-        }
+        // Camera gentle sway
+        world.style.transform = `translate3d(${(-sPtrX * 14).toFixed(1)}px, ${(-sPtrY * 10).toFixed(1)}px, 0)`;
 
+        // Render multi-depth golden dust embers
         ctx.clearRect(0, 0, cw, ch);
-        if (!reduced && hp < 0.95) {
+        if (!reduced) {
           for (const m of motes) {
-            m.y += m.vy;
-            m.x += Math.sin(now * 0.0006 + m.ph) * 0.12;
+            m.y += m.vy * m.z;
+            m.x += Math.sin(now * 0.0005 + m.ph) * 0.16 * m.z;
             if (m.y < -10) { m.y = ch + 10; m.x = Math.random() * cw; }
-            const op = m.a * (0.7 + Math.sin(now * 0.002 + m.ph) * 0.3) * (1 - hp);
+            const alpha = m.a * (0.65 + Math.sin(now * 0.002 + m.ph) * 0.35);
             ctx.beginPath();
-            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(240, 219, 166, ${op.toFixed(3)})`;
+            ctx.arc(m.x + sPtrX * 18 * m.z, m.y + sPtrY * 12 * m.z, m.r * m.z, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(244, 225, 174, ${alpha.toFixed(3)})`;
             ctx.fill();
           }
         }
 
-        // Act II: Manifesto scroll-lit words (starts readable at 0.24 -> 1.0)
-        if (!reduced) {
-          const mr = manifestoSec.getBoundingClientRect();
-          const mp = c01((window.innerHeight * 0.88 - mr.top) / (mr.height * 0.85));
-          const lit = mp * mWords.length;
-          for (let i = 0; i < mWords.length; i++) {
-            mWords[i].style.opacity = (0.24 + 0.76 * c01(lit - i)).toFixed(2);
-          }
-        }
-
-        // Act IV: Syria horizontal scrub
-        const sTop = syriaTrack.offsetTop;
-        const sSpan = Math.max(1, syriaTrack.offsetHeight - window.innerHeight);
-        const dp = c01((smoothY - sTop) / sSpan);
-        const maxShift = Math.max(0, syriaRail.scrollWidth - window.innerWidth + 100);
-        if (!reduced) {
-          syriaRail.style.transform = `translate3d(${(dp * maxShift).toFixed(1)}px, 0, 0)`;
-          syriaFill.style.transform = `scaleX(${dp.toFixed(4)})`;
-          const idx = Math.min(syriaPanels.length - 1, Math.round(dp * (syriaPanels.length - 1)));
-          syriaIdx.textContent = `0${idx + 1}`;
-          syriaCoords.textContent = SYRIA_COORDS[idx];
-
-          const cx = window.innerWidth / 2;
-          syriaPanels.forEach((p, i) => {
-            const r = p.getBoundingClientRect();
-            const d = Math.min(1, Math.abs(r.left + r.width / 2 - cx) / (window.innerWidth * 0.8));
-            syriaImgs[i].style.transform = `translate3d(${(((r.left + r.width / 2 - cx) / window.innerWidth) * -32).toFixed(1)}px, 0, 0)`;
-            p.style.opacity = (1 - d * 0.25).toFixed(3);
-          });
-        }
-
-        // Act VI: Clean Spiral contained STRICTLY inside .spiral-field bounds!
-        const spTop = spiralTrack.offsetTop;
-        const spSpan = Math.max(1, spiralTrack.offsetHeight - window.innerHeight);
-        const sp = c01((smoothY - spTop) / spSpan);
-        const fw = spiralField.clientWidth;
-        const fh = spiralField.clientHeight;
-        const maxRx = Math.min(fw * 0.41, fh * 0.62);
-        const maxRy = Math.max(60, fh * 0.36);
-        const minR = Math.min(maxRx, maxRy) * 0.22;
-        const spin = sp * 1.15 + (reduced ? 0 : now * 0.00003);
-
-        for (let i = 0; i < spTiles.length; i++) {
-          const u = ((i / TILE_COUNT) + spin) % 1;
-          const ang = u * Math.PI * 5.2;
-          const rx = minR + u * (maxRx - minR);
-          const ry = minR + u * (maxRy - minR);
-          const x = Math.cos(ang) * rx;
-          const y = Math.sin(ang) * ry;
-          const sc = 0.62 + u * 0.56;
-          const rot = Math.sin(ang) * 8;
-          const op = c01(u * 5) * c01((1 - u) * 5);
-          spTiles[i].style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
-          spTiles[i].style.opacity = op.toFixed(3);
-          spTiles[i].style.zIndex = String(Math.round(u * 25));
-        }
-
-        // Act VIII: App gentle float
-        const ar = appMock.getBoundingClientRect();
-        if (ar.bottom > 0 && ar.top < window.innerHeight && !reduced) {
-          appMock.style.transform = `translate3d(0, ${((ar.top - window.innerHeight * 0.5) * -0.06).toFixed(1)}px, 0)`;
-        }
-
-        requestAnimationFrame(loop);
+        requestAnimationFrame(render);
       }
-      requestAnimationFrame(loop);
+
+      renderBag();
+      requestAnimationFrame(render);
     })();
   </script>
 </body>
