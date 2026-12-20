@@ -757,8 +757,8 @@
     .syria-coords { font-size: 0.78rem; font-weight: 700; color: var(--gold-hi); margin-bottom: 0.25rem; }
     .syria-top h2 { margin: 0; font-family: var(--font-display); font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.2; color: #fff; }
     .syria-meter { display: flex; align-items: center; gap: 0.85rem; font-size: 0.95rem; font-weight: 800; color: #f6f1e6; }
-    .syria-bar { width: 130px; height: 2px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
-    .syria-bar-fill { height: 100%; background: var(--gold-hi); transform-origin: right; transform: scaleX(0); }
+    .syria-bar { display: block; width: 130px; height: 2.5px; border-radius: 99px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+    .syria-bar-fill { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-hi)); transform-origin: right center; transform: scaleX(0); will-change: transform; }
 
     .syria-rail { display: flex; align-items: center; gap: clamp(1.5rem, 3vw, 2.5rem); padding-inline: 16vw; width: max-content; will-change: transform; }
     .s-panel {
@@ -824,6 +824,9 @@
     }
     .a-card {
       grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
       border: 1px solid rgba(212, 181, 106, 0.22);
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.035);
@@ -844,12 +847,12 @@
     .a-card.wide .a-img { aspect-ratio: 16 / 9.2; }
     .a-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.75s var(--ease); }
     .a-card:hover .a-img img { transform: scale(1.06); }
-    .a-body { padding: 1rem 1.15rem 1.2rem; }
+    .a-body { padding: 1rem 1.15rem 1.2rem; display: flex; flex-direction: column; flex: 1; }
     .a-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; }
     .a-cat { font-size: 0.76rem; font-weight: 700; color: var(--gold-hi); }
     .a-city { font-size: 0.76rem; color: rgba(246, 241, 230, 0.72); }
-    .a-title { margin: 0 0 0.4rem; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; line-height: 1.25; }
-    .a-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .a-title { margin: 0 0 0.55rem; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; line-height: 1.25; }
+    .a-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: auto; }
     .a-price { font-size: 0.9rem; font-weight: 800; color: var(--gold-hi); }
     .a-link { font-size: 0.78rem; font-weight: 700; color: rgba(246, 241, 230, 0.88); }
 
@@ -1680,7 +1683,7 @@
             enterObs.unobserve(en.target);
           });
         },
-        { threshold: 0.06, rootMargin: '0px 0px -24px 0px' },
+        { threshold: 0.04, rootMargin: '0px 0px 40px 0px' },
       );
       document.querySelectorAll('.pillar-row').forEach((el, idx) => {
         el.style.transitionDelay = `${idx * 0.08}s`;
