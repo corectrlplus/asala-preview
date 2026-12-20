@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -210,6 +210,146 @@
     }
 
     /* ============================================================
+       ARCHITECTURAL DAMASCENE TRANSITIONS (Scroll-Linked Cohesion!)
+       ============================================================ */
+    /* Shared arch lip rising cleanly between dark & light acts */
+    .arch-cap {
+      position: relative;
+      z-index: 25;
+      margin-top: -58px;
+      padding-top: 76px;
+      border-top-left-radius: 50% 58px;
+      border-top-right-radius: 50% 58px;
+      border-top: 1.5px solid rgba(212, 181, 106, 0.58);
+      box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.36);
+      will-change: border-radius;
+      overflow: clip;
+    }
+    .arch-cap::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 46px;
+      height: 3px;
+      transform: translateX(-50%);
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, rgba(212, 181, 106, 0.78), transparent);
+      pointer-events: none;
+    }
+    .arch-cap-light {
+      background: var(--bg);
+    }
+    .arch-cap-dark {
+      background: var(--em-void);
+      border-top-color: rgba(244, 225, 174, 0.52);
+    }
+
+    /* Scroll-rotating 8-point Damascus geometric star seam */
+    .star-seam {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      padding: 0.75rem clamp(1.5rem, 6vw, 5rem);
+      background: var(--bg);
+      position: relative;
+      z-index: 20;
+    }
+    .star-seam-line {
+      flex: 1;
+      max-width: 24rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(158, 126, 54, 0.55));
+    }
+    .star-seam-line.rev {
+      background: linear-gradient(270deg, transparent, rgba(158, 126, 54, 0.55));
+    }
+    .star-seam svg {
+      width: 32px;
+      height: 32px;
+      color: var(--gold-ink);
+      flex-shrink: 0;
+      will-change: transform;
+    }
+    .star-seam.dark {
+      background: var(--em-void);
+      padding-block: 1.1rem;
+    }
+    .star-seam.dark .star-seam-line {
+      background: linear-gradient(90deg, transparent, rgba(212, 181, 106, 0.55));
+    }
+    .star-seam.dark .star-seam-line.rev {
+      background: linear-gradient(270deg, transparent, rgba(212, 181, 106, 0.55));
+    }
+    .star-seam.dark svg { color: var(--gold-hi); }
+
+    /* Spatial 3D perspective entrance for cards & pillars */
+    .pillar-row {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: background-color 0.25s ease, padding-inline 0.35s var(--ease), opacity 0.75s var(--ease), transform 0.85s var(--ease);
+    }
+    .pillar-row.in { opacity: 1; transform: translateY(0); }
+
+    .a-card {
+      transform: perspective(1000px) rotateX(10deg) translateY(38px);
+      opacity: 0;
+    }
+    .a-card.in {
+      transform: perspective(1000px) rotateX(0deg) translateY(0);
+      opacity: 1;
+    }
+    .a-card.in:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Hero recedes gently into depth as Manifesto arch rises over it */
+    .hero-inner-depth {
+      position: absolute;
+      inset: 0;
+      transform-origin: center top;
+      will-change: transform, opacity;
+    }
+
+    /* Subtle velvet pedestal rise on mortar photo */
+    .sp-img-inner {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 380px;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 1px solid rgba(212, 181, 106, 0.36);
+      box-shadow: 0 28px 54px rgba(13, 51, 39, 0.22);
+      will-change: transform;
+    }
+    .sp-img-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Ensure sticky Syria container respects curved arch lip cleanly */
+    .syria-track {
+      position: relative;
+      height: 240vh;
+      background: var(--em-void);
+      margin-top: -58px;
+      border-top-left-radius: 50% 58px;
+      border-top-right-radius: 50% 58px;
+      border-top: 1.5px solid rgba(244, 225, 174, 0.52);
+      box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.34);
+      z-index: 22;
+      will-change: border-radius;
+      overflow: clip;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pillar-row, .a-card { opacity: 1; transform: none; }
+    }
+
+    /* ============================================================
        ACT I: FULL 3D INTERACTIVE DAMASCUS ROTUNDA HERO (100vh)
        Drag/arrows/mode-buttons control 3D; normal wheel scrolls page!
        ============================================================ */
@@ -402,7 +542,7 @@
       inset-inline: 0;
       bottom: 0;
       z-index: 35;
-      padding: 2rem clamp(1.2rem, 3.8vw, 3rem) 1.5rem;
+      padding: 2rem clamp(1.2rem, 3.8vw, 3rem) calc(1.5rem + 58px);
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
@@ -514,9 +654,8 @@
       position: relative;
       background: var(--bg);
       color: var(--ink);
-      padding: clamp(5rem, 11vh, 8.5rem) clamp(1.5rem, 5vw, 4rem);
+      padding: clamp(5.5rem, 11vh, 8.5rem) clamp(1.5rem, 5vw, 4rem) clamp(4.2rem, 8vh, 6.5rem);
       text-align: center;
-      border-bottom: 1px solid var(--hairline);
     }
     .manifesto-text {
       max-width: 58rem;
@@ -535,7 +674,7 @@
     .pillars-sec {
       background: var(--bg);
       color: var(--ink);
-      padding: clamp(5rem, 8vw, 7rem) clamp(1.2rem, 5vw, 4rem);
+      padding: clamp(4.5rem, 7vw, 6.5rem) clamp(1.2rem, 5vw, 4rem) clamp(7.5rem, 11vw, 10rem);
     }
     .section-top {
       display: flex;
@@ -591,16 +730,11 @@
     /* ============================================================
        ACT IV: Discover Syria — Horizontal Scroll-Scrub Cinema
        ============================================================ */
-    .syria-track {
-      position: relative;
-      height: 240vh;
-      background: var(--em-void);
-    }
     .syria-pin {
       position: sticky;
       top: 0;
       height: 100vh;
-      padding-top: calc(var(--nav-h) + 1.5rem);
+      padding-top: calc(var(--nav-h) + 2.2rem);
       padding-bottom: 2rem;
       overflow: hidden;
       display: flex;
@@ -656,7 +790,7 @@
     .atelier-sec {
       background: linear-gradient(180deg, var(--em-void) 0%, var(--em-core) 100%);
       color: #f6f1e6;
-      padding: clamp(5rem, 8vw, 7.5rem) clamp(1.2rem, 4.5vw, 3.5rem);
+      padding: clamp(4.2rem, 7vw, 6.5rem) clamp(1.2rem, 4.5vw, 3.5rem) clamp(7.5rem, 11vw, 10rem);
     }
     .atelier-head {
       max-width: 84rem;
@@ -699,7 +833,7 @@
       color: #fff;
       font-family: inherit;
       cursor: pointer;
-      transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
+      transition: transform 0.72s var(--ease), opacity 0.65s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
     }
     .a-card.wide { grid-column: span 6; }
     .a-card.hidden { display: none; }
@@ -725,7 +859,7 @@
     .spotlight-product {
       background: var(--bg);
       color: var(--ink);
-      padding: clamp(5rem, 8vw, 7rem) clamp(1.2rem, 5vw, 4rem);
+      padding: clamp(5.5rem, 9vw, 7.5rem) clamp(1.2rem, 5vw, 4rem) clamp(5rem, 8vw, 7rem);
       border-bottom: 1px solid var(--hairline);
     }
     .sp-card {
@@ -741,12 +875,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2rem;
-      border-radius: 1.4rem;
-      background: var(--bg-alt);
-      border: 1px solid var(--hairline);
     }
-    .sp-img img { max-height: 330px; width: auto; max-width: 100%; border-radius: 1rem; object-fit: cover; filter: drop-shadow(0 24px 36px rgba(13, 51, 39, 0.22)); }
     .cta-dark {
       display: inline-flex;
       align-items: center;
@@ -948,7 +1077,7 @@
         <span class="brand-name">أصالة</span>
       </a>
       <ul class="nav-menu" id="navMenu">
-        <li><a href="#museum-hero" data-sec="museum-hero" class="active">المتحف 3D</a></li>
+        <li><a href="#museum-hero" data-sec="museum-hero" class="active">المتحف</a></li>
         <li><a href="#manifesto" data-sec="manifesto">الروح</a></li>
         <li><a href="#pillars" data-sec="pillars">الركائز</a></li>
         <li><a href="#syria" data-sec="syria">اكتشف سوريا</a></li>
@@ -969,6 +1098,7 @@
   <main>
     <!-- ACT I: FULL 3D INTERACTIVE DAMASCUS ROTUNDA HERO -->
     <section class="hero-3d" id="museum-hero" aria-label="المتحف ثلاثي الأبعاد">
+      <div class="hero-inner-depth" id="heroDepthWrap">
       <div class="dome-backdrop" id="domeBg" aria-hidden="true"></div>
       <div class="god-rays" aria-hidden="true"></div>
       <div class="floor-glow" aria-hidden="true"></div>
@@ -998,13 +1128,25 @@
           <a href="#manifesto" class="scroll-down-pill">↓ استكشف الموقع</a>
         </div>
       </div>
+      </div>
     </section>
 
-    <!-- ACT II: Scroll-Illuminated Manifesto -->
-    <section class="manifesto-sec" id="manifesto">
+    <!-- ACT II: Scroll-Illuminated Manifesto rising through an Architectural Arch -->
+    <section class="manifesto-sec arch-cap arch-cap-light" id="manifesto">
       <span class="kicker">بيان أصالة</span>
       <p class="manifesto-text" id="manifestoText"></p>
     </section>
+
+    <!-- Damascus 8-Point Star Rotating Transition Seam -->
+    <div class="star-seam" aria-hidden="true">
+      <span class="star-seam-line"></span>
+      <svg class="scroll-star" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="10" y="10" width="20" height="20" />
+        <rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)" />
+        <circle cx="20" cy="20" r="3" fill="currentColor" />
+      </svg>
+      <span class="star-seam-line rev"></span>
+    </div>
 
     <!-- ACT III: Balanced 4-Pillar Editorial Index -->
     <section class="pillars-sec" id="pillars">
@@ -1085,6 +1227,15 @@
     </section>
 
     <!-- ACT V: Balanced 12-Col Craft Documentary Gallery -->
+    <div class="star-seam dark" aria-hidden="true">
+      <span class="star-seam-line"></span>
+      <svg class="scroll-star" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="10" y="10" width="20" height="20" />
+        <rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)" />
+        <circle cx="20" cy="20" r="3" fill="currentColor" />
+      </svg>
+      <span class="star-seam-line rev"></span>
+    </div>
     <section class="atelier-sec on-dark" id="atelier">
       <div class="atelier-head">
         <div>
@@ -1096,11 +1247,13 @@
       <div class="atelier-grid" id="atelierGrid"></div>
     </section>
 
-    <!-- ACT VI: Featured Real Product & Legacy Numbers -->
-    <section class="spotlight-product" id="featured-mortar">
+    <!-- ACT VI: Featured Real Product emerging under sunlit Arch -->
+    <section class="spotlight-product arch-cap arch-cap-light" id="featured-mortar">
       <div class="sp-card">
         <div class="sp-img">
-          <img src="./images/products/brass-mortar-photo.png" alt="مدق هاون نحاس محفور يدوياً" />
+          <div class="sp-img-inner" id="mortarPedestal">
+            <img src="./images/products/brass-mortar-photo.png" alt="مدق هاون نحاس محفور يدوياً" />
+          </div>
         </div>
         <div>
           <span class="kicker">قطعة مختارة للاقتناء</span>
@@ -1121,6 +1274,17 @@
         <div class="l-item"><div class="l-num" data-count="100" data-suffix="%">0</div><div class="l-label">صنعة يدوية مباشرة من الحرفي</div></div>
       </div>
     </section>
+
+    <!-- Rotating Star Seam between Legacy Stats & App -->
+    <div class="star-seam" aria-hidden="true">
+      <span class="star-seam-line"></span>
+      <svg class="scroll-star" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="10" y="10" width="20" height="20" />
+        <rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)" />
+        <circle cx="20" cy="20" r="3" fill="currentColor" />
+      </svg>
+      <span class="star-seam-line rev"></span>
+    </div>
 
     <!-- ACT VII: App Showcase + Footer -->
     <section class="app-sec" id="app">
@@ -1147,7 +1311,7 @@
         <span>أصالة</span>
       </div>
       <div class="foot-links">
-        <a href="#museum-hero">المتحف 3D</a>
+        <a href="#museum-hero">المتحف</a>
         <a href="#manifesto">البيان</a>
         <a href="#syria">اكتشف سوريا</a>
         <a href="#atelier">الحِرف</a>
@@ -1443,7 +1607,12 @@
         b.addEventListener('click', () => {
           tabsEl.querySelectorAll('.a-tab').forEach((x) => x.classList.toggle('active', x === b));
           gridEl.querySelectorAll('.a-card').forEach((c) => {
-            c.classList.toggle('hidden', cat !== 'الكل' && c.dataset.cat !== cat);
+            const hide = cat !== 'الكل' && c.dataset.cat !== cat;
+            c.classList.toggle('hidden', hide);
+            if (!hide) {
+              c.style.transitionDelay = '0s';
+              c.classList.add('in');
+            }
           });
         });
         tabsEl.appendChild(b);
@@ -1485,18 +1654,41 @@
       }, { threshold: 0.4 });
       document.querySelectorAll('[data-count]').forEach((el) => cntObs.observe(el));
 
-      // Active navbar underline observer
+      // Single-active navbar underline (nearest visible section only — never two at once!)
       const navLinks = Array.from(document.querySelectorAll('#navMenu a'));
-      const secObs = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            navLinks.forEach((a) => a.classList.toggle('active', a.dataset.sec === en.target.id));
-          }
-        });
-      }, { rootMargin: '-40% 0px -45% 0px' });
-      ['museum-hero', 'manifesto', 'pillars', 'syria', 'atelier', 'featured-mortar'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) secObs.observe(el);
+      const NAV_IDS = ['museum-hero', 'manifesto', 'pillars', 'syria', 'atelier', 'featured-mortar'];
+      let lastNavY = -1;
+      function syncActiveNav() {
+        const y = Math.round(window.scrollY || 0);
+        if (y === lastNavY) return;
+        lastNavY = y;
+        const probe = y + window.innerHeight * 0.35;
+        let current = NAV_IDS[0];
+        for (const id of NAV_IDS) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= probe) current = id;
+        }
+        navLinks.forEach((a) => a.classList.toggle('active', a.dataset.sec === current));
+      }
+
+      // Staggered 3D perspective entrance for pillars & craft documentary cards
+      const enterObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return;
+            en.target.classList.add('in');
+            enterObs.unobserve(en.target);
+          });
+        },
+        { threshold: 0.06, rootMargin: '0px 0px -24px 0px' },
+      );
+      document.querySelectorAll('.pillar-row').forEach((el, idx) => {
+        el.style.transitionDelay = `${idx * 0.08}s`;
+        enterObs.observe(el);
+      });
+      document.querySelectorAll('.a-card').forEach((el, idx) => {
+        el.style.transitionDelay = `${(idx % 3) * 0.08}s`;
+        enterObs.observe(el);
       });
 
       /* ===== 3. Shared Monograph & 2.4x Optical Loupe ===== */
@@ -1627,6 +1819,10 @@
 
       /* ===== 6. Unified 60fps Engine (3D Hero + Smooth Scroll Landing Page!) ===== */
       const navProgress = document.getElementById('navProgress');
+      const heroDepthWrap = document.getElementById('heroDepthWrap');
+      const scrollStars = Array.from(document.querySelectorAll('.scroll-star'));
+      const archCaps = Array.from(document.querySelectorAll('.arch-cap, .syria-track'));
+      const mortarPedestal = document.getElementById('mortarPedestal');
       const manifestoSec = document.getElementById('manifesto');
       const syriaTrack = document.getElementById('syria');
       const syriaRail = document.getElementById('syriaRail');
@@ -1650,13 +1846,44 @@
         smoothY += ((window.scrollY || 0) - smoothY) * (reduced ? 1 : 0.12);
         const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         navProgress.style.transform = `scaleX(${c01(smoothY / docH).toFixed(4)})`;
+        syncActiveNav();
+
+        // Spatial Hero depth recession as Manifesto arch rises over it
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        if (!reduced) {
+          const heroOut = c01(smoothY / (vh * 0.92));
+          heroDepthWrap.style.transform = `scale(${(1 - heroOut * 0.08).toFixed(4)}) translate3d(0, ${(heroOut * 58).toFixed(1)}px, 0)`;
+          heroDepthWrap.style.opacity = (1 - heroOut * 0.58).toFixed(3);
+
+          // Rotate 8-point Damascus geometric star medallions in sync with scroll!
+          const starDeg = (smoothY * 0.12).toFixed(1);
+          for (let i = 0; i < scrollStars.length; i++) {
+            scrollStars[i].style.transform = `rotate(${i % 2 === 0 ? starDeg : -starDeg}deg)`;
+          }
+
+          // Gently flatten rising Damascus dome archways as each section unfolds
+          for (let i = 0; i < archCaps.length; i++) {
+            const cap = archCaps[i];
+            const rect = cap.getBoundingClientRect();
+            const ap = c01((vh - rect.top) / (vh * 0.85));
+            const ry = (58 - ap * 40).toFixed(1);
+            cap.style.borderTopLeftRadius = `50% ${ry}px`;
+            cap.style.borderTopRightRadius = `50% ${ry}px`;
+          }
+
+          // Subtle velvet pedestal rise on brass mortar photo
+          const mpRect = mortarPedestal.getBoundingClientRect();
+          if (mpRect.bottom > 0 && mpRect.top < vh) {
+            const p = c01((vh - mpRect.top) / (vh * 0.8));
+            mortarPedestal.style.transform = `scale(${(0.92 + p * 0.08).toFixed(3)}) translate3d(0, ${((1 - p) * 28).toFixed(1)}px, 0)`;
+          }
+        }
 
         sPtrX += (ptrX - sPtrX) * 0.06;
         sPtrY += (ptrY - sPtrY) * 0.06;
 
         // Only animate heavy 3D stage while Hero is in/near viewport!
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
         if (smoothY < vh * 1.15) {
           if (autoSpin && !isDragging && !monoOpen && !reduced) {
             targetAngle += mode === 'panorama' ? 0.0022 : 0.0018;
@@ -1680,7 +1907,7 @@
               const ang = norm * Math.PI * 2;
               tx = Math.sin(ang) * radius;
               tz = Math.cos(ang) * radius - radius * 0.48;
-              ty = -14 + Math.sin(ang * 2 + now * 0.0005) * 12;
+              ty = -36 + Math.sin(ang * 2 + now * 0.0005) * 10;
               ry = -ang * (180 / Math.PI) * 0.88;
               rx = -sPtrY * 3.5;
               const d01 = (Math.cos(ang) + 1) / 2;
@@ -1690,7 +1917,7 @@
               const ang = rel * 0.88;
               const hr = Math.max(250, Math.min(vw * 0.36, 480));
               tx = Math.sin(ang) * hr;
-              ty = rel * (vh * 0.19) - 10;
+              ty = rel * (vh * 0.18) - 28;
               tz = Math.cos(ang) * hr - 340;
               ry = -ang * (180 / Math.PI) * 0.56;
               rz = Math.sin(ang) * 4;
@@ -1699,7 +1926,7 @@
               op = Math.max(0.14, 1 - Math.abs(rel) / 4.8);
             } else {
               tx = rel * (cardW * 1.12);
-              ty = -12 + Math.abs(rel) * 12;
+              ty = -32 + Math.abs(rel) * 10;
               tz = -Math.abs(rel) * 140 + 70;
               ry = -Math.max(-34, Math.min(34, rel * 12));
               rx = -sPtrY * 3;
