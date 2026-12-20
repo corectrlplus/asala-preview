@@ -346,11 +346,12 @@
       text-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
     }
     .hero-sub {
-      margin: 1.25rem auto 0;
-      max-width: 30rem;
-      font-size: 0.98rem;
+      margin: 1.15rem auto 0;
+      max-width: 23rem;
+      font-size: 0.94rem;
       line-height: 1.75;
-      color: rgba(245, 239, 226, 0.88);
+      color: rgba(245, 239, 226, 0.92);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
     }
     .hero-scroll {
       position: absolute;
@@ -920,8 +921,9 @@
       max-height: 330px;
       width: auto;
       max-width: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 24px 36px rgba(13, 51, 39, 0.2));
+      border-radius: 1rem;
+      object-fit: cover;
+      filter: drop-shadow(0 24px 36px rgba(13, 51, 39, 0.22));
     }
     .cta-primary {
       display: inline-flex;
@@ -1202,7 +1204,7 @@
       <div class="syria-pin">
         <div class="syria-top">
           <div>
-            <div class="syria-coords" id="syriaCoords">33.5138° N, 36.2765° E — DAMASCUS</div>
+            <div class="syria-coords" id="syriaCoords" dir="rtl">دمشق القديمة • 33.51° ش، 36.27° ق</div>
             <h2>اكتشف سوريا</h2>
           </div>
           <div class="syria-meter">
@@ -1311,7 +1313,7 @@
     <section class="spotlight-product" id="featured-mortar">
       <div class="sp-product-card">
         <div class="sp-product-img">
-          <img src="./images/products/brass-mortar-1.png" alt="مدق هاون نحاس محفور يدوياً" />
+          <img src="./images/products/brass-mortar-photo.png" alt="مدق هاون نحاس محفور يدوياً" />
         </div>
         <div>
           <span class="kicker">قطعة مختارة للاقتناء</span>
@@ -1434,7 +1436,7 @@
         id: 101, city: 'دمشق القديمة', cat: 'نحاسيات', title: 'مدق هاون نحاس محفور يدوياً',
         desc: 'قطعة أصيلة من النحاس الصلب بنقوش دمشقية تقليدية؛ جاهزة للاستخدام أو كتحفة ديكور تراثية.',
         priceNum: 1200000, price: '1,200,000 ل.س',
-        img: './images/products/brass-mortar-1.png',
+        img: './images/products/brass-mortar-photo.png',
       };
 
       const MUSEUM_META = [
@@ -1444,10 +1446,10 @@
       ];
 
       const SYRIA_COORDS = [
-        '33.5138° N, 36.2765° E — DAMASCUS',
-        '34.5515° N, 38.2686° E — PALMYRA TETRAPYLON',
-        '36.2021° N, 37.1343° E — ALEPPO SOAP HOUSE',
-        '35.1318° N, 36.7578° E — HAMA COURTYARD',
+        'دمشق القديمة • 33.51° ش، 36.27° ق',
+        'تدمر — التترابيلون • 34.55° ش، 38.26° ق',
+        'حلب — صبّانة الغار • 36.20° ش، 37.13° ق',
+        'حماة — البيوت التراثية • 35.13° ش، 36.75° ق',
       ];
 
       /* Preloader exit fast */
