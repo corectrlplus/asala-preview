@@ -79,22 +79,71 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* ===== Preloader (Fast Architectural Iris) ===== */
+    /* ===== Split Damascene Inlaid Courtyard Doors Preloader (بوابة البيت الشامي) ===== */
     .preloader {
       position: fixed;
       inset: 0;
       z-index: 400;
-      background: var(--em-void);
+      pointer-events: auto;
+      display: flex;
+      perspective: 1600px;
+      overflow: hidden;
+      transition: visibility 0.05s linear 1.05s;
+    }
+    .preloader.done { pointer-events: none; visibility: hidden; }
+    .door-leaf {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d4b56a' stroke-opacity='0.14' stroke-width='0.9'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='3.2' fill='%231f6f6a' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 64px repeat,
+        linear-gradient(160deg, #1b120b 0%, #0b241c 58%, #040f0b 100%);
+      transition: transform 1.02s var(--ease-curtain);
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.72);
+    }
+    .door-leaf::before {
+      content: '';
+      position: absolute;
+      inset: 28px 20px;
+      border: 1.5px solid rgba(212, 181, 106, 0.42);
+      outline: 1px solid rgba(213, 234, 230, 0.16);
+      outline-offset: -9px;
+      pointer-events: none;
+    }
+    .door-leaf.left {
+      transform-origin: left center;
+      border-inline-start: 1.5px solid rgba(212, 181, 106, 0.6);
+    }
+    .door-leaf.right {
+      transform-origin: right center;
+      border-inline-end: 1.5px solid rgba(212, 181, 106, 0.6);
+    }
+    .preloader.done .door-leaf.right { transform: translateX(102%) rotateY(14deg); }
+    .preloader.done .door-leaf.left { transform: translateX(-102%) rotateY(-14deg); }
+
+    .pre-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 1.1rem;
-      clip-path: circle(150% at 50% 50%);
-      transition: clip-path 0.95s var(--ease-curtain);
+      gap: 0.95rem;
+      transition: opacity 0.36s ease, transform 0.45s var(--ease-curtain);
     }
-    .preloader.done { clip-path: circle(0% at 50% 50%); pointer-events: none; }
-    .pre-emblem { position: relative; width: 92px; height: 92px; display: grid; place-items: center; }
+    .preloader.done .pre-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.86); }
+    .pre-emblem {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(6, 27, 20, 0.96) 0%, #1b120b 100%);
+      box-shadow: 0 0 0 1.5px rgba(212, 181, 106, 0.65), 0 18px 46px rgba(0, 0, 0, 0.65);
+    }
     .pre-emblem svg { position: absolute; inset: 0; transform: rotate(-90deg); }
     .pre-emblem rect {
       fill: none;
@@ -102,15 +151,21 @@
       stroke-width: 1.8;
       stroke-dasharray: 260;
       stroke-dashoffset: 260;
-      animation: drawPre 0.85s var(--ease) forwards;
+      animation: drawPre 0.8s var(--ease) forwards;
     }
     .pre-emblem rect:nth-child(2) {
       stroke: #d5eae6;
       animation-delay: 0.14s;
     }
     @keyframes drawPre { to { stroke-dashoffset: 0; } }
-    .pre-emblem img { width: 46px; height: 46px; object-fit: contain; }
-    .pre-sub { font-family: var(--font-display); font-size: 1.15rem; color: var(--gold-hi); letter-spacing: 0.05em; }
+    .pre-emblem img { width: 50px; height: 50px; object-fit: contain; }
+    .pre-sub {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--gold-hi);
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
 
     /* ===== Unified Persistent Navbar (Always High Contrast!) ===== */
     .nav {
@@ -374,11 +429,110 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(125deg, transparent 22%, rgba(255, 255, 255, 0.35) 42%, rgba(213, 234, 230, 0.25) 50%, rgba(234, 221, 236, 0.2) 56%, transparent 72%);
-      transform: translateX(-110%);
-      transition: transform 0.9s var(--ease);
+      opacity: 0;
+      background: radial-gradient(
+        circle 220px at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(213, 234, 230, 0.24) 28%,
+        rgba(234, 221, 236, 0.16) 46%,
+        transparent 72%
+      );
+      transition: opacity 0.32s ease;
     }
-    .mortar-inlay-frame:hover::after { transform: translateX(110%); }
+    .mortar-inlay-frame:hover::after { opacity: 1; }
+    .mortar-tilt-wrap {
+      width: 100%;
+      max-width: 416px;
+      will-change: transform;
+    }
+
+    /* Slow-breathing Mashrabiya Sunlight Projection (Gobo) over Manifesto Parchment */
+    .manifesto-gobo {
+      position: absolute;
+      inset: -12% -6%;
+      pointer-events: none;
+      opacity: 0.052;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%230d3327'%3E%3Cpath d='M110 18 L134 86 L202 110 L134 134 L110 202 L86 134 L18 110 L86 86 Z'/%3E%3Ccircle cx='110' cy='110' r='22' fill='%23f6f2e8'/%3E%3Ccircle cx='0' cy='0' r='36'/%3E%3Ccircle cx='220' cy='0' r='36'/%3E%3Ccircle cx='0' cy='220' r='36'/%3E%3Ccircle cx='220' cy='220' r='36'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 240px 240px;
+      mask-image: radial-gradient(ellipse 68% 64% at 52% 46%, #000 0%, transparent 74%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 64% at 52% 46%, #000 0%, transparent 74%);
+      animation: goboDrift 26s ease-in-out infinite alternate;
+      filter: blur(2.2px);
+    }
+    @keyframes goboDrift {
+      0% { transform: translate3d(-18px, -10px, 0) rotate(-3deg) scale(1); opacity: 0.04; }
+      50% { transform: translate3d(12px, 14px, 0) rotate(2deg) scale(1.06); opacity: 0.068; }
+      100% { transform: translate3d(24px, -8px, 0) rotate(5deg) scale(1.02); opacity: 0.042; }
+    }
+
+    /* Golden Silk Journey Route inside Discover Syria */
+    .syria-silk {
+      max-width: 86rem;
+      width: 100%;
+      margin: -0.65rem auto 1.35rem;
+      padding-inline: clamp(1.25rem, 4.5vw, 3.5rem);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      position: relative;
+      align-items: center;
+    }
+    .silk-track-svg {
+      position: absolute;
+      inset-inline-start: calc(12.5% + clamp(1.25rem, 4.5vw, 3.5rem) * 0.75);
+      top: 4px;
+      width: calc(75% - clamp(1.25rem, 4.5vw, 3.5rem) * 1.5);
+      height: 12px;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .silk-stop {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.42rem;
+      color: rgba(246, 241, 230, 0.46);
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: color 0.35s var(--ease);
+    }
+    .silk-stop .silk-star {
+      width: 18px;
+      height: 18px;
+      border-radius: 2px;
+      background: #0a261c;
+      border: 1.5px solid rgba(212, 181, 106, 0.42);
+      transform: rotate(45deg) scale(0.86);
+      box-shadow: 0 0 0 3px var(--em-void);
+      transition: background 0.35s ease, border-color 0.35s ease, transform 0.4s var(--ease), box-shadow 0.35s ease;
+    }
+    .silk-stop.reached { color: var(--gold-hi); }
+    .silk-stop.reached .silk-star {
+      background: linear-gradient(135deg, var(--pearl-a), var(--gold));
+      border-color: var(--gold-hi);
+      transform: rotate(45deg) scale(1.08);
+      box-shadow: 0 0 0 3px var(--em-void), 0 0 18px rgba(244, 225, 174, 0.65);
+    }
+
+    /* Flying Golden-Pearl Orb & Bag Pulse on Acquire */
+    .fly-orb {
+      position: fixed;
+      z-index: 500;
+      width: 16px;
+      height: 16px;
+      margin: -8px 0 0 -8px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--pearl-b) 35%, var(--gold-hi) 68%, var(--gold) 100%);
+      box-shadow: 0 0 16px 4px rgba(244, 225, 174, 0.72), 0 0 32px rgba(213, 234, 230, 0.45);
+    }
+    @keyframes bagPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 225, 174, 0.7); }
+      45% { transform: scale(1.13); box-shadow: 0 0 0 10px rgba(244, 225, 174, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 225, 174, 0); }
+    }
+    .nav-pill.pulse { animation: bagPulse 0.55s var(--ease); border-color: var(--gold-hi); }
 
     /* Clean sticky Syria track (mosaic curtain sits above it in normal flow!) */
     .syria-track {
@@ -934,11 +1088,17 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(120deg, transparent 25%, rgba(247, 243, 234, 0.16) 44%, rgba(213, 234, 230, 0.15) 52%, rgba(234, 221, 236, 0.12) 58%, transparent 74%);
-      transform: translateX(-115%);
-      transition: transform 0.85s var(--ease);
+      opacity: 0;
+      background: radial-gradient(
+        circle 240px at var(--mx, 50%) var(--my, 50%),
+        rgba(247, 243, 234, 0.22) 0%,
+        rgba(213, 234, 230, 0.16) 30%,
+        rgba(234, 221, 236, 0.12) 48%,
+        transparent 74%
+      );
+      transition: opacity 0.28s ease;
     }
-    .a-card:hover::after { transform: translateX(115%); }
+    .a-card:hover::after { opacity: 1; }
     .a-card::before {
       content: '';
       position: absolute;
@@ -1173,16 +1333,20 @@
 <body>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- Fast Mother-of-Pearl Khatam Rosette Preloader -->
+  <!-- Split Damascene Inlaid Courtyard Doors Preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="pre-emblem">
-      <svg viewBox="0 0 100 100">
-        <rect x="18" y="18" width="64" height="64" />
-        <rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)" />
-      </svg>
-      <img src="./images/figma/Logo.png" alt="" />
+    <div class="door-leaf right"></div>
+    <div class="door-leaf left"></div>
+    <div class="pre-seal">
+      <div class="pre-emblem">
+        <svg viewBox="0 0 100 100">
+          <rect x="18" y="18" width="64" height="64" />
+          <rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)" />
+        </svg>
+        <img src="./images/figma/Logo.png" alt="" />
+      </div>
+      <span class="pre-sub">حكاية وطن تُروى بالفن</span>
     </div>
-    <span class="pre-sub">حكاية وطن تُروى بالفن</span>
   </div>
 
   <!-- Unified Persistent Navbar -->
@@ -1253,8 +1417,9 @@
     </div>
 
     <!-- ACT II: Scroll-Illuminated Manifesto inside Inlaid Pearl-Corner Plaque -->
-    <section class="manifesto-sec mosaic-bg-light" id="manifesto">
-      <div class="manifesto-plaque">
+    <section class="manifesto-sec mosaic-bg-light" id="manifesto" style="overflow:hidden">
+      <div class="manifesto-gobo" aria-hidden="true"></div>
+      <div class="manifesto-plaque" style="position:relative;z-index:2">
         <svg class="pearl-corner tl" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" fill="#f2ead9" stroke="currentColor" stroke-width="1.3"/><rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" fill="#d8ebe8" stroke="currentColor" stroke-width="1.3"/><circle cx="16" cy="16" r="3.4" fill="#1f6f6a"/></svg>
         <svg class="pearl-corner tr" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" fill="#f2ead9" stroke="currentColor" stroke-width="1.3"/><rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" fill="#d8ebe8" stroke="currentColor" stroke-width="1.3"/><circle cx="16" cy="16" r="3.4" fill="#1f6f6a"/></svg>
         <svg class="pearl-corner bl" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" fill="#f2ead9" stroke="currentColor" stroke-width="1.3"/><rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" fill="#d8ebe8" stroke="currentColor" stroke-width="1.3"/><circle cx="16" cy="16" r="3.4" fill="#1f6f6a"/></svg>
@@ -1339,6 +1504,16 @@
             <span style="color:var(--gold-hi);opacity:.85">04</span>
           </div>
         </div>
+        <div class="syria-silk" aria-hidden="true">
+          <svg class="silk-track-svg" viewBox="0 0 100 10" preserveAspectRatio="none">
+            <line x1="100" y1="5" x2="0" y2="5" stroke="rgba(212,181,106,0.24)" stroke-width="1.4" />
+            <line id="silkLine" x1="100" y1="5" x2="0" y2="5" stroke="#f4e1ae" stroke-width="1.9" stroke-dasharray="100" stroke-dashoffset="100" />
+          </svg>
+          <span class="silk-stop reached"><span class="silk-star"></span><span>دمشق</span></span>
+          <span class="silk-stop"><span class="silk-star"></span><span>تدمر</span></span>
+          <span class="silk-stop"><span class="silk-star"></span><span>حلب</span></span>
+          <span class="silk-stop"><span class="silk-star"></span><span>حماة</span></span>
+        </div>
         <div class="syria-rail" id="syriaRail">
           <figure class="s-panel">
             <img src="./images/products/Gemini_Generated_Image_pkdubypkdubypkdu%20(3).png" alt="سوق النحاسين في دمشق القديمة" />
@@ -1392,9 +1567,11 @@
     <section class="spotlight-product mosaic-bg-light" id="featured-mortar">
       <div class="sp-card">
         <div class="sp-img">
-          <div class="mortar-inlay-frame" id="mortarPedestal">
-            <div class="mortar-inlay-inner">
-              <img src="./images/products/brass-mortar-photo.png" alt="مدق هاون نحاس محفور يدوياً" />
+          <div class="mortar-tilt-wrap" id="mortarPedestal">
+            <div class="mortar-inlay-frame" id="mortarTilt">
+              <div class="mortar-inlay-inner">
+                <img src="./images/products/brass-mortar-studio.png" alt="مدق هاون نحاس محفور يدوياً" />
+              </div>
             </div>
           </div>
         </div>
@@ -1579,7 +1756,7 @@
           title: 'مدق هاون نحاس محفور يدوياً',
           desc: 'مدق هاون نحاسي أصيل منقوش يدوياً بزخارف شرقية أنيقة؛ يجمع بين المتانة العملية والقيمة التراثية كقطعة ديكور فاخرة.',
           priceNum: 1200000, price: '1,200,000 ل.س',
-          img: './images/products/brass-mortar-photo.png',
+          img: './images/products/brass-mortar-studio.png',
         },
       ];
 
@@ -1932,18 +2109,81 @@
       }
       function openBag() { renderBag(); bagDrawer.classList.add('open'); bagScrim.classList.add('open'); bagDrawer.setAttribute('aria-hidden', 'false'); }
       function closeBag() { bagDrawer.classList.remove('open'); bagScrim.classList.remove('open'); bagDrawer.setAttribute('aria-hidden', 'true'); }
-      function addExhibitToBag(ex) {
+      function flyOrbToBag(sourceEl, onArrive) {
+        const bagBtn = document.getElementById('bagBtn');
+        if (reduced || !sourceEl || !bagBtn) { onArrive(); return; }
+        const sr = sourceEl.getBoundingClientRect();
+        const br = bagBtn.getBoundingClientRect();
+        const x0 = sr.left + sr.width / 2;
+        const y0 = sr.top + sr.height / 2;
+        const x2 = br.left + br.width / 2;
+        const y2 = br.top + br.height / 2;
+        const x1 = (x0 + x2) / 2;
+        const y1 = Math.min(y0, y2) - 96;
+        const orb = document.createElement('span');
+        orb.className = 'fly-orb';
+        document.body.appendChild(orb);
+        const t0 = performance.now();
+        const dur = 520;
+        function step(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const e = 1 - Math.pow(1 - p, 3);
+          const inv = 1 - e;
+          const x = inv * inv * x0 + 2 * inv * e * x1 + e * e * x2;
+          const y = inv * inv * y0 + 2 * inv * e * y1 + e * e * y2;
+          orb.style.left = `${x.toFixed(1)}px`;
+          orb.style.top = `${y.toFixed(1)}px`;
+          orb.style.transform = `scale(${(1.25 - e * 0.72).toFixed(2)})`;
+          orb.style.opacity = (1 - e * 0.15).toFixed(2);
+          if (p < 1) requestAnimationFrame(step);
+          else {
+            orb.remove();
+            bagBtn.classList.remove('pulse');
+            void bagBtn.offsetWidth;
+            bagBtn.classList.add('pulse');
+            onArrive();
+          }
+        }
+        requestAnimationFrame(step);
+      }
+      function addExhibitToBag(ex, sourceEl) {
         const hit = bag.find((x) => x.id === ex.id);
         if (hit) hit.qty += 1;
         else bag.push({ ...ex, qty: 1 });
-        renderBag();
-        openBag();
+        flyOrbToBag(sourceEl, () => {
+          renderBag();
+          setTimeout(openBag, 140);
+        });
       }
       document.getElementById('bagBtn').addEventListener('click', openBag);
       document.getElementById('bagClose').addEventListener('click', closeBag);
       bagScrim.addEventListener('click', closeBag);
-      document.getElementById('monoAddBtn').addEventListener('click', () => addExhibitToBag(EXHIBITS[monoIdx]));
-      document.getElementById('addMortarBtn').addEventListener('click', () => addExhibitToBag(EXHIBITS[9]));
+      document.getElementById('monoAddBtn').addEventListener('click', (e) => addExhibitToBag(EXHIBITS[monoIdx], e.currentTarget));
+      document.getElementById('addMortarBtn').addEventListener('click', (e) => addExhibitToBag(EXHIBITS[9], e.currentTarget));
+
+      /* ===== 4b. Nacre Specular 3D Tilt (Mother-of-Pearl Glint on Hover) ===== */
+      if (isFine && !reduced) {
+        const attachNacreTilt = (el, maxDeg) => {
+          el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+            el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+            const rx = ((0.5 - py) * maxDeg).toFixed(2);
+            const ry = ((px - 0.5) * maxDeg).toFixed(2);
+            el.style.transition = 'border-color 0.25s ease, box-shadow 0.35s ease, opacity 0.65s ease';
+            el.style.transform = `perspective(950px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px)`;
+          });
+          el.addEventListener('pointerleave', () => {
+            el.style.transition = 'transform 0.55s var(--ease), border-color 0.25s ease, box-shadow 0.35s ease, opacity 0.65s ease';
+            el.style.transform = '';
+          });
+        };
+        document.querySelectorAll('.a-card').forEach((card) => attachNacreTilt(card, 7));
+        const mortarTilt = document.getElementById('mortarTilt');
+        if (mortarTilt) attachNacreTilt(mortarTilt, 10);
+      }
 
       /* ===== 5. Dust Embers Canvas ===== */
       const canvas = document.getElementById('dustCanvas');
@@ -2186,6 +2426,8 @@
       const syriaPanels = Array.from(document.querySelectorAll('.s-panel'));
       const syriaImgs = syriaPanels.map((p) => p.querySelector('img'));
       const syriaFill = document.getElementById('syriaFill');
+      const silkLine = document.getElementById('silkLine');
+      const silkStops = Array.from(document.querySelectorAll('.silk-stop'));
       const syriaIdx = document.getElementById('syriaIdx');
       const syriaCoords = document.getElementById('syriaCoords');
       const appMock = document.getElementById('appMock');
@@ -2334,7 +2576,7 @@
           }
         }
 
-        // Syria horizontal scroll-scrub
+        // Syria horizontal scroll-scrub + Golden Silk Journey Route
         const sTop = syriaTrack.offsetTop;
         const sSpan = Math.max(1, syriaTrack.offsetHeight - vh);
         const dp = c01((smoothY - sTop) / sSpan);
@@ -2342,9 +2584,11 @@
         if (!reduced) {
           syriaRail.style.transform = `translate3d(${(dp * maxShift).toFixed(1)}px, 0, 0)`;
           syriaFill.style.transform = `scaleX(${dp.toFixed(4)})`;
+          if (silkLine) silkLine.setAttribute('stroke-dashoffset', (100 * (1 - dp)).toFixed(2));
           const sIdx = Math.min(syriaPanels.length - 1, Math.round(dp * (syriaPanels.length - 1)));
           syriaIdx.textContent = `0${sIdx + 1}`;
           syriaCoords.textContent = SYRIA_COORDS[sIdx];
+          silkStops.forEach((st, i) => st.classList.toggle('reached', dp >= i / 3 - 0.08 || i === 0));
 
           const cx = vw / 2;
           syriaPanels.forEach((p, i) => {
